@@ -32,7 +32,7 @@ const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
             <span class="text-xs uppercase tracking-wide text-hoja font-semibold">{e.data.category}</span>
             <h3 class="font-bold text-gray-800 mt-1">{e.data.title}</h3>
             <span class="text-sm text-gray-400">
-              {e.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}
+              {e.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
             </span>
           </div>
         </a>

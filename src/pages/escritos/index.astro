@@ -18,7 +18,7 @@ const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
           <h2 class="text-xl font-bold text-gray-800 mt-1">{e.data.title}</h2>
           {e.data.description && <p class="text-gray-500 mt-1">{e.data.description}</p>}
           <span class="text-sm text-gray-400">
-            {e.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}
+            {e.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
           </span>
         </a>
       ))}

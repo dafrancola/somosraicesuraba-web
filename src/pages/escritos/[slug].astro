@@ -17,7 +17,7 @@ const { Content } = await render(escrito);
     <span class="block text-xs uppercase tracking-wide text-hoja font-semibold mt-6">{escrito.data.category}</span>
     <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1 mb-2">{escrito.data.title}</h1>
     <p class="text-gray-400 mb-8">
-      {escrito.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}
+      {escrito.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
     </p>
     {escrito.data.image && <img src={escrito.data.image} alt="" class="rounded-xl mb-8 w-full" />}
     <div class="prose prose-green max-w-none text-lg leading-relaxed [&>p]:mb-5 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-selva [&>h2]:mt-8 [&>h2]:mb-3">
