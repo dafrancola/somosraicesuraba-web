@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import config from '../data/config.json';
+
+const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<Base>
+  <section class="bg-gradient-to-br from-bosque via-selva to-hoja text-white text-center px-4 py-20">
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4">{config.lema}</h1>
+    <p class="text-lg md:text-xl opacity-90 mb-8">{config.descripcion}</p>
+    <a href="/contacto" class="inline-block bg-yellow-300 text-bosque font-bold px-8 py-3 rounded-full hover:bg-yellow-200 transition">
+      Quiero ayudar 💚
+    </a>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold text-selva mb-1">✍️ Escritos desde el territorio</h2>
+    <p class="text-gray-500 mb-8">Historias, crónicas y reflexiones de nuestra fundadora</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      {escritos.map((e) => (
+        <a href={`/escritos/${e.id}`} class="block bg-white rounded-xl border border-arena shadow-sm hover:shadow-md transition overflow-hidden">
+          {e.data.image ? (
+            <img src={e.data.image} alt="" class="h-36 w-full object-cover" />
+          ) : (
+            <div class="h-36 bg-gradient-to-br from-hoja to-selva"></div>
+          )}
+          <div class="p-4">
+            <span class="text-xs uppercase tracking-wide text-hoja font-semibold">{e.data.category}</span>
+            <h3 class="font-bold text-gray-800 mt-1">{e.data.title}</h3>
+            <span class="text-sm text-gray-400">
+              {e.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="text-center mt-8">
+      <a href="/escritos" class="text-selva font-semibold hover:underline">Ver todos los escritos →</a>
+    </div>
+  </section>
+</Base>

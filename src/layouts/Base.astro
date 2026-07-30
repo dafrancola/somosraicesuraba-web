@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import config from '../data/config.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} · ${config.nombre}` : config.nombre;
+const pageDesc = description ?? config.descripcion;
+
+const redes = [
+  { nombre: 'Instagram', url: config.instagram, icono: '📷' },
+  { nombre: 'Facebook', url: config.facebook, icono: '📘' },
+  { nombre: 'TikTok', url: config.tiktok, icono: '🎵' },
+  { nombre: 'YouTube', url: config.youtube, icono: '▶️' },
+].filter((r) => r.url);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="bg-crema text-gray-800 min-h-screen flex flex-col">
+    <header class="bg-white shadow-sm">
+      <div class="max-w-5xl mx-auto flex items-center justify-between px-4 py-4">
+        <a href="/" class="text-xl font-extrabold text-selva">🌱 Somos Raíces Urabá</a>
+        <nav class="flex gap-5 text-sm md:text-base">
+          <a href="/" class="hover:text-hoja">Inicio</a>
+          <a href="/escritos" class="font-semibold hover:text-hoja">Escritos</a>
+          <a href="/contacto" class="hover:text-hoja">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-bosque text-green-100">
+      <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
+        <span>{config.nombre} · NIT {config.nit}</span>
+        <div class="flex gap-4 text-xl">
+          {redes.map((r) => (
+            <a href={r.url} target="_blank" rel="noopener" title={r.nombre}>{r.icono}</a>
+          ))}
+          {config.whatsapp && (
+            <a href={`https://wa.me/${config.whatsapp}`} target="_blank" rel="noopener" title="WhatsApp">💬</a>
+          )}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

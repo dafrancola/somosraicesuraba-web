@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const escritos = await getCollection('escritos', ({ data }) => !data.draft);
+  return escritos.map((e) => ({ params: { slug: e.id }, props: { escrito: e } }));
+}
+
+const { escrito } = Astro.props;
+const { Content } = await render(escrito);
+---
+
+<Base title={escrito.data.title} description={escrito.data.description}>
+  <article class="max-w-2xl mx-auto px-4 py-12">
+    <a href="/escritos" class="text-sm text-hoja hover:underline">← Todos los escritos</a>
+    <span class="block text-xs uppercase tracking-wide text-hoja font-semibold mt-6">{escrito.data.category}</span>
+    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1 mb-2">{escrito.data.title}</h1>
+    <p class="text-gray-400 mb-8">
+      {escrito.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}
+    </p>
+    {escrito.data.image && <img src={escrito.data.image} alt="" class="rounded-xl mb-8 w-full" />}
+    <div class="prose prose-green max-w-none text-lg leading-relaxed [&>p]:mb-5 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-selva [&>h2]:mt-8 [&>h2]:mb-3">
+      <Content />
+    </div>
+  </article>
+</Base>

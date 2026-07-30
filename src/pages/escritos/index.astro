@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Base title="Escritos" description="Historias, crónicas y reflexiones de la Fundación Somos Raíces Urabá.">
+  <section class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-selva mb-2">✍️ Escritos</h1>
+    <p class="text-gray-500 mb-10">Historias, crónicas y reflexiones desde el Urabá</p>
+
+    <div class="space-y-8">
+      {escritos.map((e) => (
+        <a href={`/escritos/${e.id}`} class="block border-l-4 border-hoja bg-white rounded-r-xl p-5 shadow-sm hover:shadow-md transition">
+          <span class="text-xs uppercase tracking-wide text-hoja font-semibold">{e.data.category}</span>
+          <h2 class="text-xl font-bold text-gray-800 mt-1">{e.data.title}</h2>
+          {e.data.description && <p class="text-gray-500 mt-1">{e.data.description}</p>}
+          <span class="text-sm text-gray-400">
+            {e.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

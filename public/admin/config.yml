@@ -1,0 +1,56 @@
+# Panel de administración — Sveltia CMS
+# La fundadora entra en somosraicesuraba.org/admin y edita sin tocar código.
+
+backend:
+  name: github
+  repo: PENDIENTE/somosraicesuraba-web # TODO: cambiar al repo real en GitHub
+  branch: main
+
+# Para probar en local: npm run dev + npx @sveltia/cms-server
+local_backend: true
+
+site_url: https://somosraicesuraba.org
+locale: es
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: escritos
+    label: "✍️ Mis escritos"
+    label_singular: "Escrito"
+    folder: src/content/escritos
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: "Título", widget: string }
+      - { name: date, label: "Fecha", widget: datetime, format: "YYYY-MM-DD" }
+      - name: category
+        label: "Categoría"
+        widget: select
+        options: ["Coaching", "Comunidad", "Vida", "Fundación", "Reflexiones"]
+        default: "Reflexiones"
+      - { name: description, label: "Resumen corto", widget: string, required: false }
+      - { name: image, label: "Imagen principal", widget: image, required: false }
+      - { name: draft, label: "¿Borrador? (no se publica)", widget: boolean, default: false }
+      - { name: body, label: "Tu escrito", widget: markdown }
+
+  - name: configuracion
+    label: "⚙️ Datos de la fundación"
+    files:
+      - name: config
+        label: "Contacto y redes"
+        file: src/data/config.json
+        fields:
+          - { name: nombre, label: "Nombre", widget: string }
+          - { name: sigla, label: "Sigla", widget: string }
+          - { name: nit, label: "NIT", widget: string }
+          - { name: lema, label: "Lema (título grande del inicio)", widget: string }
+          - { name: descripcion, label: "Descripción corta", widget: string }
+          - { name: whatsapp, label: "WhatsApp (ej: 573001234567)", widget: string, required: false }
+          - { name: email, label: "Correo", widget: string, required: false }
+          - { name: municipio, label: "Municipio", widget: string }
+          - { name: instagram, label: "Link de Instagram", widget: string, required: false }
+          - { name: facebook, label: "Link de Facebook", widget: string, required: false }
+          - { name: tiktok, label: "Link de TikTok", widget: string, required: false }
+          - { name: youtube, label: "Link de YouTube", widget: string, required: false }
