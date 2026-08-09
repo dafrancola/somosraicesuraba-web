@@ -38,9 +38,13 @@ const nav = [
       : 'sticky top-0 z-50 bg-forest-deep shadow-md'}>
       <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
         <a href="/" class="flex items-center gap-2.5">
-          <span class="grid h-9 w-9 place-items-center rounded-full border-2 border-cream text-cream">
-            <span class="font-serif text-lg leading-none">R</span>
-          </span>
+          {config.logo ? (
+            <img src={config.logo} alt="Logo de la fundación" class="h-10 w-10 rounded-full object-cover" />
+          ) : (
+            <span class="grid h-9 w-9 place-items-center rounded-full border-2 border-cream text-cream">
+              <span class="font-serif text-lg leading-none">R</span>
+            </span>
+          )}
           <span class="font-serif text-lg font-semibold leading-tight tracking-tight text-cream">Somos Raíces Urabá</span>
         </a>
         <div class="hidden items-center gap-8 lg:flex">
@@ -69,9 +73,13 @@ const nav = [
         <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div class="flex items-center gap-2.5">
-              <span class="grid h-9 w-9 place-items-center rounded-full border-2 border-cream">
-                <span class="font-serif text-lg leading-none">R</span>
-              </span>
+              {config.logo ? (
+                <img src={config.logo} alt="Logo de la fundación" class="h-10 w-10 rounded-full object-cover" />
+              ) : (
+                <span class="grid h-9 w-9 place-items-center rounded-full border-2 border-cream">
+                  <span class="font-serif text-lg leading-none">R</span>
+                </span>
+              )}
               <span class="font-serif text-lg font-semibold">Somos Raíces Urabá</span>
             </div>
             <p class="mt-4 leading-relaxed text-cream/75">Fundación de deporte, bienestar y desarrollo humano en el Urabá antioqueño.</p>
