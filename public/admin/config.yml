@@ -5,6 +5,8 @@ backend:
   name: github
   repo: dafrancola/somosraicesuraba-web
   branch: main
+  base_url: https://www.somosraicesuraba.org
+  auth_endpoint: api/oauth
 
 # Para probar en local: npm run dev + npx @sveltia/cms-server
 local_backend: true

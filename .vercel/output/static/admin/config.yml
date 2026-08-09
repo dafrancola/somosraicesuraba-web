@@ -1,0 +1,66 @@
+# Panel de administración — Sveltia CMS
+# Ester entra en somosraicesuraba.org/admin y edita todo sin tocar código.
+
+backend:
+  name: github
+  repo: dafrancola/somosraicesuraba-web
+  branch: main
+  base_url: https://www.somosraicesuraba.org
+  auth_endpoint: api/oauth
+
+# Para probar en local: npm run dev + npx @sveltia/cms-server
+local_backend: true
+
+site_url: https://somosraicesuraba.org
+display_url: https://somosraicesuraba.org
+locale: es
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: escritos
+    label: "Mis escritos"
+    label_singular: "escrito"
+    description: "Aquí escribes tus historias y reflexiones. Toca 'Nueva escrito' para empezar una nueva. Cuando termines, toca 'Publicar' y en un minuto aparece en la página."
+    folder: src/content/escritos
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: "Título de tu escrito", widget: string, hint: "Ejemplo: Lo que me enseñó el torneo de Mutatá" }
+      - { name: date, label: "Fecha", widget: datetime, format: "YYYY-MM-DD", hint: "El día que lo publicas" }
+      - name: category
+        label: "Tema"
+        widget: select
+        options: ["Deporte", "Bienestar", "Cultura", "Coaching", "Comunidad", "Vida", "Fundación"]
+        default: "Comunidad"
+        hint: "¿De qué trata tu escrito?"
+      - { name: description, label: "Resumen en una frase", widget: string, required: false, hint: "Lo que se ve debajo del título en la página" }
+      - { name: image, label: "Foto del escrito", widget: image, required: false, hint: "Toca para subir una foto desde tu celular o computador" }
+      - { name: draft, label: "Guardar como borrador (nadie lo ve todavía)", widget: boolean, default: false }
+      - { name: body, label: "Tu escrito", widget: markdown, hint: "Escribe aquí con toda libertad, como en Word" }
+
+  - name: apariencia
+    label: "Logo y fotos de la página"
+    description: "Cambia el logo y las fotos principales. Subes la nueva imagen, tocas 'Publicar' y en un minuto se actualiza la página."
+    files:
+      - name: config
+        label: "Logo, fotos y datos de contacto"
+        file: src/data/config.json
+        fields:
+          - { name: logo, label: "Logo de la fundación", widget: image, required: false, hint: "Sube tu logo y reemplaza automáticamente la letra R del círculo. Mejor si es cuadrado." }
+          - { name: fotoPortada, label: "Foto grande de la portada", widget: image, hint: "La foto que se ve al abrir la página. Mejor horizontal y con buena luz." }
+          - { name: fotoFundadora, label: "Tu foto (sección de la fundadora)", widget: image, hint: "Tu retrato. Mejor vertical." }
+          - { name: lema, label: "Frase principal de la portada", widget: string }
+          - { name: descripcion, label: "Descripción corta de la fundación", widget: text }
+          - { name: whatsapp, label: "WhatsApp (con 57 adelante, sin espacios)", widget: string, hint: "Ejemplo: 573134502936" }
+          - { name: email, label: "Correo", widget: string }
+          - { name: municipio, label: "Municipio", widget: string }
+          - { name: instagram, label: "Link de tu Instagram", widget: string, required: false, hint: "Pega aquí el enlace completo, ejemplo: https://instagram.com/somosraices" }
+          - { name: facebook, label: "Link de tu Facebook", widget: string, required: false }
+          - { name: tiktok, label: "Link de tu TikTok", widget: string, required: false }
+          - { name: youtube, label: "Link de tu YouTube", widget: string, required: false }
+          - { name: nombre, label: "Nombre legal", widget: string, hint: "No lo cambies sin hablar con David" }
+          - { name: sigla, label: "Sigla", widget: string, hint: "No la cambies sin hablar con David" }
+          - { name: nit, label: "NIT", widget: string, hint: "No lo cambies sin hablar con David" }
