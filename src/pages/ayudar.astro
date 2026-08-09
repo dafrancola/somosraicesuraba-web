@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import config from '../data/config.json';
+
+const formas = [
+  {
+    titulo: 'Conviértete en patrocinador',
+    texto: 'Apoya nuestros programas deportivos, culturales, educativos y sociales. Tu empresa fortalece su responsabilidad social y genera impacto positivo en cientos de familias.',
+  },
+  {
+    titulo: 'Realiza una donación',
+    texto: 'Cada aporte nos permite ampliar la cobertura de nuestros proyectos, adquirir implementos deportivos, desarrollar actividades comunitarias y crear nuevas oportunidades.',
+  },
+  {
+    titulo: 'Sé voluntario',
+    texto: 'Comparte tu tiempo, conocimientos y talento en la organización de eventos, procesos formativos y actividades comunitarias.',
+  },
+  {
+    titulo: 'Crea una alianza con nosotros',
+    texto: 'Empresas, alcaldías, instituciones educativas y organizaciones: construyamos proyectos conjuntos que promuevan el bienestar y el desarrollo de nuestras comunidades.',
+  },
+  {
+    titulo: 'Difunde nuestra misión',
+    texto: 'Comparte nuestros proyectos en tus redes y habla de nuestras iniciativas. Cada persona que conoce nuestra labor puede convertirse en un nuevo aliado.',
+  },
+];
+---
+
+<Base title="Cómo ayudar" description="Patrocina, dona, sé voluntario o crea una alianza con la Fundación Somos Raíces Urabá.">
+  <section class="max-w-3xl mx-auto px-4 py-14">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-selva mb-4">¿Cómo puedes ayudar?</h1>
+    <p class="text-gray-600 text-lg leading-relaxed mb-10">
+      Las grandes transformaciones se construyen cuando las personas, las empresas y las instituciones
+      unen esfuerzos por un mismo propósito. Hay muchas formas de hacer parte de esta misión.
+    </p>
+    <div class="space-y-6">
+      {formas.map((f, i) => (
+        <div class="flex gap-5 bg-white rounded-2xl border border-arena p-6 shadow-sm">
+          <span class="text-3xl font-extrabold text-hoja/40">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h2 class="font-bold text-bosque text-lg mb-1.5">{f.titulo}</h2>
+            <p class="text-gray-600 leading-relaxed text-[15.5px]">{f.texto}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-bosque text-white">
+    <div class="max-w-3xl mx-auto px-4 py-14 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Tu apoyo transforma vidas</h2>
+      <p class="text-green-100/85 text-lg leading-relaxed mb-8">
+        Cada aporte, cada alianza y cada acción cuentan. Juntos podemos seguir transformando el presente
+        y construyendo un mejor futuro para Urabá y Colombia.
+      </p>
+      <a href={`https://wa.me/${config.whatsapp}`} target="_blank" rel="noopener"
+         class="inline-block bg-yellow-300 text-bosque font-bold px-9 py-4 rounded-full hover:bg-yellow-200 transition">
+        Escríbenos por WhatsApp
+      </a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,57 @@
+[
+  {
+    "titulo": "Deporte y recreación",
+    "items": [
+      "Torneos y campeonatos deportivos",
+      "Festivales recreativos y comunitarios",
+      "Carreras atléticas",
+      "Escuelas de formación deportiva",
+      "Programas de actividad física",
+      "Aeróbicos y rumba fitness",
+      "Juegos empresariales"
+    ]
+  },
+  {
+    "titulo": "Bienestar y salud",
+    "items": [
+      "Hábitos y estilos de vida saludables",
+      "Actividad física para todas las edades",
+      "Bienestar laboral",
+      "Programas para adultos mayores",
+      "Espacios para mujeres, jóvenes y familias",
+      "Promoción de la salud física y emocional"
+    ]
+  },
+  {
+    "titulo": "Formación y desarrollo humano",
+    "items": [
+      "Conferencias",
+      "Coaching deportivo",
+      "Liderazgo",
+      "Inteligencia emocional",
+      "Salud mental",
+      "Escuela para padres",
+      "Formación de entrenadores"
+    ]
+  },
+  {
+    "titulo": "Cultura e integración comunitaria",
+    "items": [
+      "Eventos culturales",
+      "Actividades recreativas",
+      "Integración familiar",
+      "Festivales comunitarios",
+      "Promoción del arte y la cultura"
+    ]
+  },
+  {
+    "titulo": "Desarrollo institucional",
+    "items": [
+      "Diseño y ejecución de proyectos sociales",
+      "Organización integral de eventos",
+      "Gestión de alianzas estratégicas",
+      "Asesoría para organizaciones deportivas y sociales",
+      "Fortalecimiento comunitario"
+    ]
+  }
+]

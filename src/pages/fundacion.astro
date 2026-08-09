@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+
+const valores = [
+  { nombre: 'Compromiso', texto: 'Trabajamos con responsabilidad y pasión por cada proyecto que emprendemos.' },
+  { nombre: 'Solidaridad', texto: 'Creemos en el poder de ayudar, acompañar y construir juntos.' },
+  { nombre: 'Transformación', texto: 'Impulsamos procesos que generan cambios positivos y sostenibles.' },
+  { nombre: 'Excelencia', texto: 'Buscamos la calidad en cada actividad, evento y programa.' },
+  { nombre: 'Inclusión', texto: 'Creamos espacios donde todas las personas puedan participar y crecer.' },
+  { nombre: 'Innovación', texto: 'Diseñamos iniciativas que responden a las necesidades actuales de nuestras comunidades.' },
+];
+---
+
+<Base title="La fundación" description="Historia, misión, visión y valores de la Fundación Somos Raíces Urabá.">
+  <section class="max-w-3xl mx-auto px-4 py-14">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-selva mb-6">Nuestra historia</h1>
+    <div class="space-y-4 text-lg leading-relaxed text-gray-700">
+      <p>
+        Fundación Somos Raíces Urabá nació del profundo convencimiento de que el deporte, la actividad
+        física, la educación y el trabajo comunitario son herramientas capaces de transformar vidas y
+        fortalecer el tejido social.
+      </p>
+      <p>
+        Su origen surge al identificar las necesidades de niños, jóvenes, mujeres, adultos mayores y
+        comunidades que requerían espacios seguros para el encuentro, el aprendizaje, la sana convivencia
+        y el desarrollo de sus talentos.
+      </p>
+      <p>
+        Comprendimos que los eventos no debían ser únicamente escenarios de competencia, sino
+        oportunidades para generar bienestar, promover hábitos de vida saludable, fortalecer el liderazgo,
+        construir comunidad y abrir nuevas oportunidades para las personas.
+      </p>
+      <p>
+        Por eso consolidamos una organización que une el deporte, la cultura, el bienestar, la formación
+        y el desarrollo social bajo un mismo propósito: <strong>transformar comunidades y construir un
+        mejor futuro para Urabá y Colombia.</strong>
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white border-y border-arena">
+    <div class="max-w-5xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-2xl font-bold text-selva mb-3">Nuestra misión</h2>
+        <p class="text-gray-600 leading-relaxed">
+          Transformar comunidades mediante el diseño, la organización y la ejecución de programas
+          deportivos, recreativos, culturales, educativos y sociales que promuevan el bienestar, la
+          inclusión, el liderazgo y el desarrollo humano, de la mano de empresas, instituciones públicas,
+          organizaciones y comunidades.
+        </p>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-selva mb-3">Nuestra visión</h2>
+        <p class="text-gray-600 leading-relaxed">
+          Para el año 2035, ser una de las fundaciones líderes en Colombia en la formulación y ejecución
+          de proyectos de impacto social, reconocida por transformar comunidades a través del deporte,
+          el bienestar, la educación y la innovación social.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 py-14">
+    <h2 class="text-2xl md:text-3xl font-bold text-selva mb-8 text-center">Nuestros valores</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {valores.map((v) => (
+        <div class="bg-white rounded-xl border border-arena p-6 shadow-sm">
+          <h3 class="font-bold text-bosque mb-2">{v.nombre}</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">{v.texto}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-bosque text-white">
+    <div class="max-w-3xl mx-auto px-4 py-16">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">Nuestra fundadora</h2>
+      <p class="text-green-100 text-lg font-semibold mb-1">Ester Fany Arias Quintero</p>
+      <p class="text-green-300 text-sm uppercase tracking-wide mb-6">
+        Fundadora · Coach Ontológico · Experta en coaching deportivo · Conferencista
+      </p>
+      <div class="space-y-4 text-green-50/90 leading-relaxed">
+        <p>
+          Mujer apasionada por transformar vidas y construir oportunidades a través del deporte, el
+          bienestar y el desarrollo humano. Como Coach Ontológico, conferencista y líder social, ha
+          dedicado su vida a diseñar proyectos que inspiran a las personas a descubrir su potencial,
+          fortalecer su confianza y convertirse en agentes de cambio dentro de sus comunidades.
+        </p>
+        <blockquote class="border-l-4 border-yellow-300 pl-5 italic text-green-100 text-lg">
+          «Mi propósito no es organizar eventos; es crear oportunidades para que las personas descubran
+          de lo que son capaces.»
+        </blockquote>
+      </div>
+    </div>
+  </section>
+</Base>
