@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  repo: PENDIENTE/somosraicesuraba-web # TODO: cambiar al repo real en GitHub
+  repo: dafrancola/somosraicesuraba-web
   branch: main
 
 # Para probar en local: npm run dev + npx @sveltia/cms-server
