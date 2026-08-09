@@ -3,6 +3,7 @@ title: "Bienvenidos a nuestra casa digital"
 date: 2026-07-30
 category: "Fundación"
 description: "El primer escrito de la Fundación Somos Raíces Urabá."
+image: "/images/escrito-1.jpg"
 draft: false
 ---
 
