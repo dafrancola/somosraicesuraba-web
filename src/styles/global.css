@@ -1,9 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-bosque: #14471f;
-  --color-selva: #1b5e2f;
-  --color-hoja: #2e9e4f;
-  --color-crema: #f6faf6;
-  --color-arena: #eaf6ec;
+  /* Paleta v0 — "Somos Raíces Urabá" */
+  --color-cream: #f7f4e6;
+  --color-forest: #294b35;
+  --color-forest-deep: #112d1e;
+  --color-gold: #d4a14a;
+  --color-gold-ink: #2c2213;
+  --color-card: #fefcf3;
+  --color-sand: #ece8d9;
+  --color-line: #dbd8c9;
+  --color-ink: #1c2720;
+  --color-muted: #5c675d;
+
+  /* Alias legacy (páginas internas) */
+  --color-bosque: #112d1e;
+  --color-selva: #294b35;
+  --color-hoja: #4a7c5c;
+  --color-crema: #f7f4e6;
+  --color-arena: #ece8d9;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }

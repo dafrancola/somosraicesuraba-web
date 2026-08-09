@@ -2,88 +2,261 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import config from '../data/config.json';
-import programas from '../data/programas.json';
 
 const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
+
+const programas = [
+  {
+    titulo: 'Deporte y recreación',
+    texto: 'Torneos, carreras atléticas, escuelas de formación deportiva y jornadas que promueven la disciplina y el trabajo en equipo.',
+    icono: '<circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18M3 12h18M6.5 6.5c2 1.5 9 1.5 11 0M6.5 17.5c2-1.5 9-1.5 11 0"></path>',
+  },
+  {
+    titulo: 'Bienestar y salud',
+    texto: 'Hábitos de vida saludable, actividad física para todas las edades, bienestar laboral y programas para adultos mayores.',
+    icono: '<path d="M3 12h3l2-5 4 10 2-5h5"></path>',
+  },
+  {
+    titulo: 'Formación y desarrollo humano',
+    texto: 'Coaching deportivo, liderazgo, inteligencia emocional, escuela para padres y formación de entrenadores.',
+    icono: '<path d="M12 21V8"></path><path d="M12 8c0-2.8-2.2-5-5-5-.6 3 1.5 6 5 6z"></path><path d="M12 11c0-2.8 2.2-5 5-5 .6 3-1.5 6-5 6z"></path><path d="M6 21h12"></path>',
+  },
+  {
+    titulo: 'Cultura e integración',
+    texto: 'Eventos culturales, festivales comunitarios e integración familiar que celebran la identidad del Urabá.',
+    icono: '<path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>',
+  },
+  {
+    titulo: 'Desarrollo institucional',
+    texto: 'Diseño de proyectos sociales, organización integral de eventos y gestión de alianzas estratégicas.',
+    icono: '<path d="M3 21h18M4 21V9l8-5 8 5v12"></path><path d="M9 21v-6h6v6M9 12h.01M15 12h.01"></path>',
+  },
+];
+
+const ayudar = [
+  {
+    titulo: 'Patrocinio',
+    texto: 'Apadrina un programa o grupo y acompaña el proceso de transformación de una comunidad completa.',
+    icono: '<path d="M12 21C7 17 3 13.5 3 9a4 4 0 0 1 7-2.6A4 4 0 0 1 21 9c0 4.5-4 8-9 12z"></path>',
+  },
+  {
+    titulo: 'Donación',
+    texto: 'Tu aporte, único o recurrente, financia implementos deportivos, actividades y acompañamiento profesional.',
+    icono: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>',
+  },
+  {
+    titulo: 'Voluntariado',
+    texto: 'Comparte tu tiempo y talento como entrenador, tallerista o mentor de nuestros participantes.',
+    icono: '<circle cx="9" cy="7" r="3"></circle><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"></path><path d="M16 3.5a3 3 0 0 1 0 6M21 21v-2a5 5 0 0 0-3.5-4.7"></path>',
+  },
+  {
+    titulo: 'Alianzas',
+    texto: 'Suma tu empresa, alcaldía o institución para multiplicar el impacto con proyectos conjuntos.',
+    icono: '<path d="M11 12 8 9l-4 4v6h6l4-4"></path><path d="M13 12l3-3 4 4v6h-6"></path><path d="M8 9 12 5l4 4"></path>',
+  },
+];
+
+const fechaCorta = (d: Date) =>
+  d.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 
-<Base>
-  <section class="bg-gradient-to-br from-bosque via-selva to-hoja text-white px-4 py-24 text-center">
-    <p class="text-green-200 text-sm font-semibold tracking-[0.25em] uppercase mb-5">Urabá antioqueño · Colombia</p>
-    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight max-w-3xl mx-auto mb-6">
-      Transformamos comunidades.<br />Inspiramos bienestar.<br />Construimos futuro.
-    </h1>
-    <p class="text-lg md:text-xl text-green-50/85 max-w-2xl mx-auto mb-9 leading-relaxed">
-      Desarrollo integral de las personas a través del deporte, la actividad física, la educación,
-      la cultura y los proyectos de impacto social.
-    </p>
-    <div class="flex flex-wrap items-center justify-center gap-4">
-      <a href="/ayudar" class="bg-yellow-300 text-bosque font-bold px-8 py-4 rounded-full hover:bg-yellow-200 transition">Quiero ayudar</a>
-      <a href="/programas" class="border border-white/40 text-white font-semibold px-8 py-4 rounded-full hover:bg-white/10 transition">Nuestros programas</a>
-    </div>
-  </section>
-
-  <section class="bg-white border-b border-arena">
-    <div class="max-w-5xl mx-auto px-4 py-10 grid grid-cols-3 divide-x divide-arena text-center">
-      <div><p class="text-3xl md:text-4xl font-extrabold text-selva">+200</p><p class="text-sm text-gray-500 mt-1">participantes por grupo en Ibáñez en Movimiento</p></div>
-      <div><p class="text-3xl md:text-4xl font-extrabold text-selva">5</p><p class="text-sm text-gray-500 mt-1">líneas de programas activas</p></div>
-      <div><p class="text-3xl md:text-4xl font-extrabold text-selva">3</p><p class="text-sm text-gray-500 mt-1">municipios con presencia permanente</p></div>
-    </div>
-  </section>
-
-  <section class="max-w-5xl mx-auto px-4 py-16">
-    <h2 class="text-2xl md:text-3xl font-bold text-selva text-center mb-2">Lo que hacemos</h2>
-    <p class="text-gray-500 text-center mb-10">Cinco caminos, un mismo propósito</p>
-    <div class="grid md:grid-cols-3 gap-5">
-      {programas.slice(0, 3).map((p) => (
-        <a href="/programas" class="block bg-white rounded-2xl border border-arena p-7 shadow-sm hover:shadow-md transition">
-          <h3 class="font-bold text-bosque text-lg mb-3">{p.titulo}</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">{p.items.slice(0, 3).join(' · ')}…</p>
+<Base transparentNav={true}>
+  <!-- HERO -->
+  <section class="relative isolate min-h-[92vh] w-full overflow-hidden bg-gradient-to-b from-forest-deep via-forest to-forest-deep">
+    <div class="absolute inset-0 -z-10 opacity-40" style="background-image: radial-gradient(circle at 25% 30%, rgba(212,161,74,.25) 0, transparent 45%), radial-gradient(circle at 80% 70%, rgba(247,244,230,.12) 0, transparent 50%);"></div>
+    <div class="mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-5 pb-16 pt-32 lg:px-8">
+      <p class="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+        <span class="h-px w-10 bg-gold"></span>Urabá antioqueño · Colombia
+      </p>
+      <h1 class="max-w-3xl font-serif text-4xl font-semibold leading-[1.1] text-cream sm:text-5xl lg:text-6xl">
+        Transformamos comunidades. Inspiramos bienestar. Construimos futuro.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-cream/85">
+        Somos una fundación de deporte, bienestar y desarrollo humano. A través del juego, la formación
+        y el acompañamiento, creamos oportunidades para que cada persona descubra todo su potencial.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="/ayudar" class="group inline-flex items-center gap-2 rounded-full bg-gold px-8 py-3.5 text-base font-semibold text-gold-ink transition-transform hover:-translate-y-0.5 hover:shadow-xl">
+          Quiero ayudar
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
-      ))}
-    </div>
-    <div class="text-center mt-8">
-      <a href="/programas" class="text-selva font-semibold hover:underline">Ver todos los programas →</a>
+        <a href="/programas" class="inline-flex items-center gap-2 rounded-full border border-cream/40 px-8 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-cream/10">Conocer los programas</a>
+      </div>
     </div>
   </section>
 
-  <section class="bg-white border-y border-arena">
-    <div class="max-w-5xl mx-auto px-4 py-16">
-      <h2 class="text-2xl md:text-3xl font-bold text-selva mb-1">Escritos</h2>
-      <p class="text-gray-500 mb-8">Reflexiones de nuestra fundadora, Ester Fany Arias Quintero</p>
-      <div class="grid md:grid-cols-3 gap-6">
+  <!-- CIFRAS -->
+  <section class="bg-forest text-cream">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-cream/15 px-5 py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
+      <div class="flex flex-col items-center gap-1 px-4 py-8 text-center">
+        <span class="font-serif text-4xl font-semibold text-gold lg:text-5xl">+200</span>
+        <span class="text-sm font-medium uppercase tracking-wide text-cream/80">participantes por grupo</span>
+      </div>
+      <div class="flex flex-col items-center gap-1 px-4 py-8 text-center">
+        <span class="font-serif text-4xl font-semibold text-gold lg:text-5xl">5</span>
+        <span class="text-sm font-medium uppercase tracking-wide text-cream/80">líneas de programas</span>
+      </div>
+      <div class="flex flex-col items-center gap-1 px-4 py-8 text-center">
+        <span class="font-serif text-4xl font-semibold text-gold lg:text-5xl">3</span>
+        <span class="text-sm font-medium uppercase tracking-wide text-cream/80">municipios del Urabá</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA FUNDACIÓN -->
+  <section class="bg-cream">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-28">
+      <div>
+        <p class="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+          <span class="h-px w-10 bg-gold"></span>La fundación
+        </p>
+        <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">
+          Sembramos raíces para que las comunidades del Urabá florezcan
+        </h2>
+      </div>
+      <div class="space-y-5 text-lg leading-relaxed text-muted">
+        <p>
+          La Fundación Somos Raíces Urabá nace del convencimiento de que el deporte, la actividad física,
+          la educación y el trabajo comunitario son herramientas capaces de transformar vidas y fortalecer
+          el tejido social.
+        </p>
+        <p>
+          Cada programa combina actividad física, formación integral y acompañamiento, creando espacios
+          seguros donde niños, jóvenes, mujeres y adultos mayores crecen y construyen un proyecto de vida
+          con propósito.
+        </p>
+        <a href="/fundacion" class="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-gold">
+          Conocer nuestra historia
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMAS -->
+  <section class="bg-sand">
+    <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">Nuestros programas</p>
+        <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">Cinco líneas de trabajo, un mismo propósito</h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted">
+          Iniciativas complementarias que acompañan a las personas de manera integral, desde el cuerpo
+          hasta el proyecto de vida.
+        </p>
+      </div>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {programas.map((p) => (
+          <article class="group flex flex-col rounded-2xl border border-line bg-card p-8 transition-all hover:-translate-y-1 hover:border-gold/60 hover:shadow-lg">
+            <span class="mb-6 grid h-14 w-14 place-items-center rounded-full bg-forest/10 text-forest transition-colors group-hover:bg-gold group-hover:text-gold-ink">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7" set:html={p.icono} />
+            </span>
+            <h3 class="font-serif text-xl font-semibold text-forest">{p.titulo}</h3>
+            <p class="mt-3 leading-relaxed text-muted">{p.texto}</p>
+          </article>
+        ))}
+        <a href="/programas" class="group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-forest/30 p-8 text-center transition-colors hover:border-gold hover:bg-card">
+          <span class="font-serif text-xl font-semibold text-forest group-hover:text-gold">Ver todos los programas y eventos</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-3 h-6 w-6 text-gold transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNDADORA -->
+  <section class="bg-forest-deep text-cream">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8 lg:py-28">
+      <div class="relative">
+        <div class="aspect-[4/5] w-full rounded-2xl bg-gradient-to-br from-gold via-[#8a6a35] to-forest shadow-2xl grid place-items-center">
+          <span class="font-serif text-8xl text-cream/60">EF</span>
+        </div>
+        <span aria-hidden="true" class="absolute -bottom-4 -right-4 hidden h-24 w-24 rounded-2xl border-2 border-gold sm:block"></span>
+      </div>
+      <div>
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">Nuestra fundadora</p>
+        <blockquote class="font-serif text-2xl font-medium leading-snug text-cream lg:text-3xl">
+          <span class="text-gold">“</span>Mi propósito no es organizar eventos; es crear oportunidades
+          para que las personas descubran de lo que son capaces.<span class="text-gold">”</span>
+        </blockquote>
+        <div class="mt-8 border-l-2 border-gold pl-5">
+          <p class="font-serif text-xl font-semibold text-cream">Ester Fany Arias Quintero</p>
+          <p class="mt-1 text-cream/80">Fundadora · Coach Ontológico · Conferencista</p>
+        </div>
+        <p class="mt-6 max-w-lg leading-relaxed text-cream/80">
+          Desde su formación como coach ontológica y experta en coaching deportivo, Ester Fany lidera cada
+          iniciativa con una convicción profunda: el verdadero cambio nace cuando las personas creen en sí
+          mismas y en su comunidad.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCRITOS -->
+  <section class="bg-cream">
+    <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-xl">
+          <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">Escritos</p>
+          <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">Historias, reflexiones y aprendizajes</h2>
+        </div>
+        <a href="/escritos" class="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-gold">
+          Ver todos los escritos
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+      <div class="mt-14 grid gap-8 md:grid-cols-3">
         {escritos.map((e) => (
-          <a href={`/escritos/${e.id}`} class="block bg-crema rounded-xl border border-arena shadow-sm hover:shadow-md transition overflow-hidden">
-            {e.data.image ? (
-              <img src={e.data.image} alt="" class="h-36 w-full object-cover" />
-            ) : (
-              <div class="h-36 bg-gradient-to-br from-hoja to-selva"></div>
-            )}
-            <div class="p-4">
-              <span class="text-xs uppercase tracking-wide text-hoja font-semibold">{e.data.category}</span>
-              <h3 class="font-bold text-gray-800 mt-1">{e.data.title}</h3>
-              <span class="text-sm text-gray-400">
-                {e.data.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
-              </span>
+          <article class="group flex flex-col">
+            <a href={`/escritos/${e.id}`} class="overflow-hidden rounded-2xl">
+              {e.data.image ? (
+                <img src={e.data.image} alt={e.data.title} class="aspect-[16/11] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              ) : (
+                <div class="aspect-[16/11] w-full bg-gradient-to-br from-forest to-forest-deep transition-transform duration-500 group-hover:scale-105"></div>
+              )}
+            </a>
+            <div class="mt-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-wide">
+              <span class="rounded-full bg-forest/10 px-3 py-1 text-forest">{e.data.category}</span>
+              <span class="text-muted">{fechaCorta(e.data.date)}</span>
             </div>
-          </a>
+            <h3 class="mt-4 font-serif text-xl font-semibold leading-snug text-forest transition-colors group-hover:text-gold">
+              <a href={`/escritos/${e.id}`}>{e.data.title}</a>
+            </h3>
+            {e.data.description && <p class="mt-3 leading-relaxed text-muted">{e.data.description}</p>}
+          </article>
         ))}
       </div>
-      <div class="text-center mt-8">
-        <a href="/escritos" class="text-selva font-semibold hover:underline">Ver todos los escritos →</a>
-      </div>
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 py-16">
-    <div class="bg-bosque rounded-3xl px-8 md:px-14 py-12 md:flex items-center justify-between gap-8 text-center md:text-left">
-      <div class="mb-6 md:mb-0">
-        <h2 class="text-white text-2xl md:text-3xl font-bold mb-2">Súmate a esta siembra</h2>
-        <p class="text-green-100/80 text-lg">Patrocina, dona, sé voluntario o crea una alianza con nosotros.</p>
+  <!-- CÓMO AYUDAR -->
+  <section class="bg-forest text-cream">
+    <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">Cómo ayudar</p>
+        <h2 class="font-serif text-3xl font-semibold leading-tight text-cream lg:text-4xl">Cada aporte siembra una oportunidad</h2>
+        <p class="mt-4 text-lg leading-relaxed text-cream/85">
+          Hay muchas formas de sumarte a nuestra causa. Elige la que mejor se ajuste a ti y construyamos
+          futuro juntos.
+        </p>
       </div>
-      <a href="/ayudar" class="inline-block bg-yellow-300 text-bosque font-bold px-9 py-4 rounded-full hover:bg-yellow-200 transition shrink-0">Quiero ayudar</a>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {ayudar.map((a) => (
+          <article class="flex flex-col rounded-2xl border border-cream/15 bg-cream/5 p-7 transition-colors hover:border-gold/60">
+            <span class="mb-5 grid h-14 w-14 place-items-center rounded-full bg-gold text-gold-ink">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7" set:html={a.icono} />
+            </span>
+            <h3 class="font-serif text-xl font-semibold text-cream">{a.titulo}</h3>
+            <p class="mt-3 leading-relaxed text-cream/80">{a.texto}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-14 flex justify-center">
+        <a href={`https://wa.me/${config.whatsapp}`} target="_blank" rel="noopener" class="group inline-flex items-center gap-2 rounded-full bg-gold px-9 py-4 text-base font-semibold text-gold-ink transition-transform hover:-translate-y-0.5 hover:shadow-xl">
+          Quiero hacer una donación
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
     </div>
   </section>
 </Base>
