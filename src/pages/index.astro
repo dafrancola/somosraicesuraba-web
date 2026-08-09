@@ -10,27 +10,27 @@ const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
 const programas = [
   {
     titulo: 'Deporte y recreación',
-    texto: 'Torneos, carreras atléticas, escuelas de formación deportiva y jornadas que promueven la disciplina y el trabajo en equipo.',
+    texto: 'Escuelas deportivas y jornadas recreativas que promueven la disciplina, el trabajo en equipo y hábitos de vida saludable.',
     icono: '<circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18M3 12h18M6.5 6.5c2 1.5 9 1.5 11 0M6.5 17.5c2-1.5 9-1.5 11 0"></path>',
   },
   {
     titulo: 'Bienestar y salud',
-    texto: 'Hábitos de vida saludable, actividad física para todas las edades, bienestar laboral y programas para adultos mayores.',
+    texto: 'Acompañamiento físico y emocional, prevención y promoción de la salud para el bienestar integral de las comunidades.',
     icono: '<path d="M3 12h3l2-5 4 10 2-5h5"></path>',
   },
   {
     titulo: 'Formación y desarrollo humano',
-    texto: 'Coaching deportivo, liderazgo, inteligencia emocional, escuela para padres y formación de entrenadores.',
+    texto: 'Procesos de coaching, liderazgo y proyecto de vida que impulsan el crecimiento personal de niños, jóvenes y adultos.',
     icono: '<path d="M12 21V8"></path><path d="M12 8c0-2.8-2.2-5-5-5-.6 3 1.5 6 5 6z"></path><path d="M12 11c0-2.8 2.2-5 5-5 .6 3-1.5 6-5 6z"></path><path d="M6 21h12"></path>',
   },
   {
     titulo: 'Cultura e integración',
-    texto: 'Eventos culturales, festivales comunitarios e integración familiar que celebran la identidad del Urabá.',
+    texto: 'Espacios artísticos y culturales que celebran la identidad del Urabá y fortalecen los lazos entre las comunidades.',
     icono: '<path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>',
   },
   {
     titulo: 'Desarrollo institucional',
-    texto: 'Diseño de proyectos sociales, organización integral de eventos y gestión de alianzas estratégicas.',
+    texto: 'Fortalecimiento de organizaciones y alianzas locales para ampliar el impacto y garantizar la sostenibilidad de los programas.',
     icono: '<path d="M3 21h18M4 21V9l8-5 8 5v12"></path><path d="M9 21v-6h6v6M9 12h.01M15 12h.01"></path>',
   },
 ];
@@ -53,7 +53,7 @@ const ayudar = [
   },
   {
     titulo: 'Alianzas',
-    texto: 'Suma tu empresa, alcaldía o institución para multiplicar el impacto con proyectos conjuntos.',
+    texto: 'Suma tu empresa u organización para multiplicar el impacto a través de proyectos conjuntos.',
     icono: '<path d="M11 12 8 9l-4 4v6h6l4-4"></path><path d="M13 12l3-3 4 4v6h-6"></path><path d="M8 9 12 5l4 4"></path>',
   },
 ];
@@ -119,14 +119,14 @@ const fechaCorta = (d: Date) =>
       </div>
       <div class="space-y-5 text-lg leading-relaxed text-muted">
         <p>
-          La Fundación Somos Raíces Urabá nace del convencimiento de que el deporte, la actividad física,
-          la educación y el trabajo comunitario son herramientas capaces de transformar vidas y fortalecer
-          el tejido social.
+          La Fundación Somos Raíces Urabá nace del convencimiento de que el deporte y el bienestar son
+          motores de transformación social. Trabajamos con niñas, niños, jóvenes y familias para
+          fortalecer el tejido humano de la región.
         </p>
         <p>
-          Cada programa combina actividad física, formación integral y acompañamiento, creando espacios
-          seguros donde niños, jóvenes, mujeres y adultos mayores crecen y construyen un proyecto de vida
-          con propósito.
+          Cada programa combina actividad física, formación integral y acompañamiento emocional, creando
+          espacios seguros donde las personas crecen, se reconocen y construyen un proyecto de vida con
+          propósito.
         </p>
         <a href="/fundacion" class="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-gold">
           Conocer nuestra historia
@@ -157,9 +157,11 @@ const fechaCorta = (d: Date) =>
             <p class="mt-3 leading-relaxed text-muted">{p.texto}</p>
           </article>
         ))}
-        <a href="/programas" class="group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-forest/30 p-8 text-center transition-colors hover:border-gold hover:bg-card">
-          <span class="font-serif text-xl font-semibold text-forest group-hover:text-gold">Ver todos los programas y eventos</span>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-3 h-6 w-6 text-gold transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </div>
+      <div class="mt-10 text-center">
+        <a href="/programas" class="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-gold">
+          Ver todos los programas y eventos
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
       </div>
     </div>
