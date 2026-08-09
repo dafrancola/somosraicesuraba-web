@@ -27,15 +27,22 @@ const eventos = [
 ---
 
 <Base title="Programas" description="Programas deportivos, de bienestar, formación, cultura y desarrollo institucional de la Fundación Somos Raíces Urabá.">
+  <section class="bg-forest-deep text-cream">
+    <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
+      <p class="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+        <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>
+        Lo que hacemos
+      </p>
+      <h1 class="font-serif text-4xl font-semibold leading-tight lg:text-5xl">Nuestros programas</h1>
+      <p class="mt-4 max-w-xl text-lg text-cream/80">Diseñamos, organizamos y ejecutamos programas que promueven el bienestar integral de las comunidades.</p>
+    </div>
+  </section>
+
   <section class="max-w-5xl mx-auto px-4 py-14">
-    <h1 class="text-3xl md:text-4xl font-extrabold text-selva mb-2">Nuestros programas</h1>
-    <p class="text-gray-500 text-lg mb-10">
-      Diseñamos, organizamos y ejecutamos programas que promueven el bienestar integral de las comunidades.
-    </p>
     <div class="grid md:grid-cols-2 gap-6">
       {programas.map((p) => (
         <div class="bg-white rounded-2xl border border-arena p-7 shadow-sm">
-          <h2 class="text-xl font-bold text-bosque mb-4">{p.titulo}</h2>
+          <h2 class="font-serif text-xl font-semibold text-forest mb-4">{p.titulo}</h2>
           <ul class="space-y-2">
             {p.items.map((item) => (
               <li class="flex gap-2.5 text-gray-600 text-[15px]">
@@ -50,11 +57,11 @@ const eventos = [
 
   <section class="bg-white border-y border-arena">
     <div class="max-w-5xl mx-auto px-4 py-14">
-      <h2 class="text-2xl md:text-3xl font-bold text-selva mb-8">Eventos de gran recordación</h2>
+      <h2 class="font-serif text-3xl font-semibold text-forest mb-8">Eventos de gran recordación</h2>
       <div class="space-y-5">
         {eventos.map((e) => (
           <div class="border-l-4 border-hoja bg-crema rounded-r-xl p-5">
-            <h3 class="font-bold text-bosque">{e.titulo}</h3>
+            <h3 class="font-serif font-semibold text-forest">{e.titulo}</h3>
             <p class="text-gray-600 mt-1">{e.texto}</p>
           </div>
         ))}

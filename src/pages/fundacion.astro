@@ -12,8 +12,19 @@ const valores = [
 ---
 
 <Base title="La fundación" description="Historia, misión, visión y valores de la Fundación Somos Raíces Urabá.">
+  <section class="bg-forest-deep text-cream">
+    <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
+      <p class="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+        <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>
+        Quiénes somos
+      </p>
+      <h1 class="font-serif text-4xl font-semibold leading-tight lg:text-5xl">La fundación</h1>
+      <p class="mt-4 max-w-xl text-lg text-cream/80">Deporte, bienestar y desarrollo humano para transformar el Urabá.</p>
+    </div>
+  </section>
+
   <section class="max-w-3xl mx-auto px-4 py-14">
-    <h1 class="text-3xl md:text-4xl font-extrabold text-selva mb-6">Nuestra historia</h1>
+    <h2 class="font-serif text-3xl font-semibold text-forest mb-6">Nuestra historia</h2>
     <div class="space-y-4 text-lg leading-relaxed text-gray-700">
       <p>
         Fundación Somos Raíces Urabá nació del profundo convencimiento de que el deporte, la actividad
@@ -41,7 +52,7 @@ const valores = [
   <section class="bg-white border-y border-arena">
     <div class="max-w-5xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10">
       <div>
-        <h2 class="text-2xl font-bold text-selva mb-3">Nuestra misión</h2>
+        <h2 class="font-serif text-2xl font-semibold text-forest mb-3">Nuestra misión</h2>
         <p class="text-gray-600 leading-relaxed">
           Transformar comunidades mediante el diseño, la organización y la ejecución de programas
           deportivos, recreativos, culturales, educativos y sociales que promuevan el bienestar, la
@@ -50,7 +61,7 @@ const valores = [
         </p>
       </div>
       <div>
-        <h2 class="text-2xl font-bold text-selva mb-3">Nuestra visión</h2>
+        <h2 class="font-serif text-2xl font-semibold text-forest mb-3">Nuestra visión</h2>
         <p class="text-gray-600 leading-relaxed">
           Para el año 2035, ser una de las fundaciones líderes en Colombia en la formulación y ejecución
           de proyectos de impacto social, reconocida por transformar comunidades a través del deporte,
@@ -61,11 +72,11 @@ const valores = [
   </section>
 
   <section class="max-w-5xl mx-auto px-4 py-14">
-    <h2 class="text-2xl md:text-3xl font-bold text-selva mb-8 text-center">Nuestros valores</h2>
+    <h2 class="font-serif text-3xl font-semibold text-forest mb-8 text-center">Nuestros valores</h2>
     <div class="grid md:grid-cols-3 gap-6">
       {valores.map((v) => (
         <div class="bg-white rounded-xl border border-arena p-6 shadow-sm">
-          <h3 class="font-bold text-bosque mb-2">{v.nombre}</h3>
+          <h3 class="font-serif font-semibold text-forest mb-2">{v.nombre}</h3>
           <p class="text-gray-600 text-sm leading-relaxed">{v.texto}</p>
         </div>
       ))}
@@ -74,19 +85,19 @@ const valores = [
 
   <section class="bg-bosque text-white">
     <div class="max-w-3xl mx-auto px-4 py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-6">Nuestra fundadora</h2>
-      <p class="text-green-100 text-lg font-semibold mb-1">Ester Fany Arias Quintero</p>
-      <p class="text-green-300 text-sm uppercase tracking-wide mb-6">
+      <h2 class="font-serif text-3xl font-semibold mb-6">Nuestra fundadora</h2>
+      <p class="text-cream text-lg font-semibold mb-1">Ester Fany Arias Quintero</p>
+      <p class="text-gold text-sm uppercase tracking-wide mb-6">
         Fundadora · Coach Ontológico · Experta en coaching deportivo · Conferencista
       </p>
-      <div class="space-y-4 text-green-50/90 leading-relaxed">
+      <div class="space-y-4 text-cream/85 leading-relaxed">
         <p>
           Mujer apasionada por transformar vidas y construir oportunidades a través del deporte, el
           bienestar y el desarrollo humano. Como Coach Ontológico, conferencista y líder social, ha
           dedicado su vida a diseñar proyectos que inspiran a las personas a descubrir su potencial,
           fortalecer su confianza y convertirse en agentes de cambio dentro de sus comunidades.
         </p>
-        <blockquote class="border-l-4 border-yellow-300 pl-5 italic text-green-100 text-lg">
+        <blockquote class="border-l-4 border-gold pl-5 italic text-cream text-lg">
           «Mi propósito no es organizar eventos; es crear oportunidades para que las personas descubran
           de lo que son capaces.»
         </blockquote>

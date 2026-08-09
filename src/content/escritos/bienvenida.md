@@ -13,4 +13,4 @@ comunidad en el Urabá antioqueño.
 Aquí encontrarás los escritos de nuestra fundadora, noticias de nuestros
 programas y las formas en que puedes sumarte a esta siembra.
 
-**Gracias por acompañarnos.** 🌱
+**Gracias por acompañarnos.**
