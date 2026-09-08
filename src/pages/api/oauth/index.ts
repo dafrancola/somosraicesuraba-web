@@ -76,8 +76,9 @@ export const POST: APIRoute = async ({ request }) => {
   }
   const datos = await request.formData();
   const clave = String(datos.get('clave') ?? '');
-  const esperada = import.meta.env.PANEL_PASSWORD;
-  const token = import.meta.env.PANEL_GITHUB_TOKEN;
+  // process.env: valor en tiempo de ejecución en Vercel (import.meta.env se congela en el build)
+  const esperada = process.env.PANEL_PASSWORD ?? import.meta.env.PANEL_PASSWORD;
+  const token = process.env.PANEL_GITHUB_TOKEN ?? import.meta.env.PANEL_GITHUB_TOKEN;
 
   // freno sencillo contra intentos automatizados
   await new Promise((r) => setTimeout(r, 900));
