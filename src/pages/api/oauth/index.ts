@@ -84,7 +84,10 @@ export const POST: APIRoute = async ({ request }) => {
   await new Promise((r) => setTimeout(r, 900));
 
   if (!esperada || !token) {
-    return html('<p style="font-family:sans-serif">Falta configurar PANEL_PASSWORD y PANEL_GITHUB_TOKEN en Vercel.</p>', 500);
+    // diagnóstico seguro: solo NOMBRES de variables, jamás valores
+    const clavesPanel = Object.keys(process.env).filter((k) => k.includes('PANEL')).join(',') || 'ninguna';
+    const faltan = [!esperada && 'PANEL_PASSWORD', !token && 'PANEL_GITHUB_TOKEN'].filter(Boolean).join(' y ');
+    return html(`<p style="font-family:sans-serif">DIAG-v3 · faltan: ${faltan} · visibles: ${clavesPanel}</p>`, 500);
   }
   if (clave !== esperada) {
     return html(paginaLogin('Contraseña incorrecta, intenta de nuevo'), 401);
