@@ -41,6 +41,20 @@ collections:
       - { name: draft, label: "Guardar como borrador (nadie lo ve todavía)", widget: boolean, default: false }
       - { name: body, label: "Tu escrito", widget: markdown, hint: "Escribe aquí con toda libertad, como en Word" }
 
+  - name: momentos
+    label: "Momentos de mis redes"
+    label_singular: "momento"
+    description: "Comparte en la página tus mejores publicaciones de Instagram, TikTok, Facebook o YouTube. Solo copia el enlace de la publicación, pégalo aquí y publica."
+    folder: src/content/momentos
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: "Título del momento", widget: string, hint: "Ejemplo: Final del Torneo 16 Mejores en Mutatá" }
+      - { name: url, label: "Enlace de tu publicación", widget: string, hint: "Abre tu publicación en la red social, toca Compartir → Copiar enlace, y pégalo aquí" }
+      - { name: date, label: "Fecha", widget: datetime, format: "YYYY-MM-DD" }
+      - { name: draft, label: "Guardar como borrador (nadie lo ve todavía)", widget: boolean, default: false }
+      - { name: body, label: "Nota (opcional, no se muestra)", widget: markdown, required: false }
+
   - name: apariencia
     label: "Logo y fotos de la página"
     description: "Cambia el logo y las fotos principales. Subes la nueva imagen, tocas 'Publicar' y en un minuto se actualiza la página."

@@ -13,4 +13,14 @@ const escritos = defineCollection({
   }),
 });
 
-export const collections = { escritos };
+const momentos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/momentos' }),
+  schema: z.object({
+    title: z.string(),
+    url: z.string().url(),
+    date: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { escritos, momentos };
