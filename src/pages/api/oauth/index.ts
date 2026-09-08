@@ -63,7 +63,17 @@ const html = (cuerpo: string, status = 200) =>
 
 export const GET: APIRoute = () => html(paginaLogin());
 
+const ORIGENES_PERMITIDOS = [
+  'https://www.somosraicesuraba.org',
+  'https://somosraicesuraba.org',
+  'https://somosraicesuraba-web.vercel.app',
+];
+
 export const POST: APIRoute = async ({ request }) => {
+  const origen = request.headers.get('origin');
+  if (origen && !ORIGENES_PERMITIDOS.includes(origen)) {
+    return new Response('Origen no permitido', { status: 403 });
+  }
   const datos = await request.formData();
   const clave = String(datos.get('clave') ?? '');
   const esperada = import.meta.env.PANEL_PASSWORD;
