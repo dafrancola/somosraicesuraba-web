@@ -96,29 +96,18 @@ const fechaCorta = (d: Date) =>
     </div>
   </section>
 
-  <!-- CIFRAS -->
-  <section class="bg-forest text-cream">
-    <div class="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-cream/15 px-5 py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
-      {inicio.cifras.map((c) => (
-        <div class="flex flex-col items-center gap-1 px-4 py-8 text-center">
-          <span class="font-serif text-4xl font-semibold text-gold lg:text-5xl">{c.valor}</span>
-          <span class="text-sm font-medium uppercase tracking-wide text-cream/80">{c.texto}</span>
-        </div>
-      ))}
-    </div>
-  </section>
-
   <!-- CARRUSEL DE EVENTOS -->
-  <section class="bg-cream">
-    <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center mb-10">
-        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">{inicio.eventosKicker}</p>
-        <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">{inicio.eventosTitulo}</h2>
+  <section class="bg-forest-deep">
+    <div class="pt-10 pb-0 text-center">
+      <div class="mx-auto max-w-2xl px-5 mb-8">
+        <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">{inicio.eventosKicker}</p>
+        <h2 class="font-serif text-3xl font-semibold leading-tight text-cream lg:text-4xl">{inicio.eventosTitulo}</h2>
       </div>
-      <div id="carrusel" class="relative overflow-hidden rounded-3xl shadow-xl">
+      </div>
+    <div id="carrusel" class="relative overflow-hidden w-full">
         <div id="pista" class="flex transition-transform duration-700 ease-in-out">
           {eventosCarrusel.map((e) => (
-            <div class="relative w-full shrink-0 h-[340px] md:h-[420px]">
+            <div class="relative w-full shrink-0 h-[55vh] md:h-[70vh]">
               {e.imagen ? (
                 <img src={e.imagen} alt={e.titulo} class="absolute inset-0 h-full w-full object-cover" />
               ) : (
@@ -138,8 +127,7 @@ const fechaCorta = (d: Date) =>
         <button id="sig" aria-label="Siguiente" class="absolute right-4 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full bg-cream/90 text-forest shadow hover:bg-cream">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
         </button>
-        <div id="puntos" class="absolute bottom-3 right-6 flex gap-2"></div>
-      </div>
+      <div id="puntos" class="absolute bottom-4 right-6 flex gap-2"></div>
     </div>
   </section>
   <script is:inline>
@@ -163,12 +151,24 @@ const fechaCorta = (d: Date) =>
         });
       };
       const ir = (n) => { i = (n + total) % total; pintar(); };
-      const reiniciar = () => { clearInterval(timer); timer = setInterval(() => ir(i + 1), 6000); };
+      const reiniciar = () => { clearInterval(timer); timer = setInterval(() => ir(i + 1), 5000); };
       document.getElementById('ant').addEventListener('click', () => { ir(i - 1); reiniciar(); });
       document.getElementById('sig').addEventListener('click', () => { ir(i + 1); reiniciar(); });
       pintar(); reiniciar();
     })();
   </script>
+
+  <!-- CIFRAS -->
+  <section class="bg-forest text-cream">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-cream/15 px-5 py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
+      {inicio.cifras.map((c) => (
+        <div class="flex flex-col items-center gap-1 px-4 py-8 text-center">
+          <span class="font-serif text-4xl font-semibold text-gold lg:text-5xl">{c.valor}</span>
+          <span class="text-sm font-medium uppercase tracking-wide text-cream/80">{c.texto}</span>
+        </div>
+      ))}
+    </div>
+  </section>
 
   <!-- LA FUNDACIÓN -->
   <section class="bg-cream">
