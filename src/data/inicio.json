@@ -1,11 +1,20 @@
 {
-  "kicker": "Urabá antioqueño · Colombia",
+  "kicker": "sdfsdkfsfsdfjsdfdsfhsdfkdshfdfsdjfjsdj",
   "btnAyudar": "Quiero ayudar",
   "btnProgramas": "Conocer los programas",
   "cifras": [
-    { "valor": "+200", "texto": "participantes por grupo" },
-    { "valor": "5", "texto": "líneas de programas" },
-    { "valor": "3", "texto": "municipios del Urabá" }
+    {
+      "valor": "+200",
+      "texto": "participantes por grupo"
+    },
+    {
+      "valor": "5",
+      "texto": "líneas de programas"
+    },
+    {
+      "valor": "3",
+      "texto": "municipios del Urabá"
+    }
   ],
   "fundacionKicker": "La fundación",
   "fundacionTitulo": "Sembramos raíces para que las comunidades del Urabá florezcan",
@@ -15,14 +24,29 @@
   "programasKicker": "Nuestros programas",
   "programasTitulo": "Cinco líneas de trabajo, un mismo propósito",
   "programasTexto": "Iniciativas complementarias que acompañan a las personas de manera integral, desde el cuerpo hasta el proyecto de vida.",
-  "programasEnlace": "Ver todos los programas y eventos",
   "tarjetasProgramas": [
-    { "titulo": "Deporte y recreación", "texto": "Escuelas deportivas y jornadas recreativas que promueven la disciplina, el trabajo en equipo y hábitos de vida saludable." },
-    { "titulo": "Bienestar y salud", "texto": "Acompañamiento físico y emocional, prevención y promoción de la salud para el bienestar integral de las comunidades." },
-    { "titulo": "Formación y desarrollo humano", "texto": "Procesos de coaching, liderazgo y proyecto de vida que impulsan el crecimiento personal de niños, jóvenes y adultos." },
-    { "titulo": "Cultura e integración", "texto": "Espacios artísticos y culturales que celebran la identidad del Urabá y fortalecen los lazos entre las comunidades." },
-    { "titulo": "Desarrollo institucional", "texto": "Fortalecimiento de organizaciones y alianzas locales para ampliar el impacto y garantizar la sostenibilidad de los programas." }
+    {
+      "titulo": "Deporte y recreación",
+      "texto": "Escuelas deportivas y jornadas recreativas que promueven la disciplina, el trabajo en equipo y hábitos de vida saludable."
+    },
+    {
+      "titulo": "Bienestar y salud",
+      "texto": "Acompañamiento físico y emocional, prevención y promoción de la salud para el bienestar integral de las comunidades."
+    },
+    {
+      "titulo": "Formación y desarrollo humano",
+      "texto": "Procesos de coaching, liderazgo y proyecto de vida que impulsan el crecimiento personal de niños, jóvenes y adultos."
+    },
+    {
+      "titulo": "Cultura e integración",
+      "texto": "Espacios artísticos y culturales que celebran la identidad del Urabá y fortalecen los lazos entre las comunidades."
+    },
+    {
+      "titulo": "Desarrollo institucional",
+      "texto": "Fortalecimiento de organizaciones y alianzas locales para ampliar el impacto y garantizar la sostenibilidad de los programas."
+    }
   ],
+  "programasEnlace": "Ver todos los programas y eventos",
   "fundadoraKicker": "Nuestra fundadora",
   "escritosKicker": "Escritos",
   "escritosTitulo": "Historias, reflexiones y aprendizajes",
@@ -31,10 +55,22 @@
   "ayudarTitulo": "Cada aporte siembra una oportunidad",
   "ayudarTexto": "Hay muchas formas de sumarte a nuestra causa. Elige la que mejor se ajuste a ti y construyamos futuro juntos.",
   "tarjetasAyudar": [
-    { "titulo": "Patrocinio", "texto": "Apadrina un programa o grupo y acompaña el proceso de transformación de una comunidad completa." },
-    { "titulo": "Donación", "texto": "Tu aporte, único o recurrente, financia entrenamientos, materiales y acompañamiento profesional." },
-    { "titulo": "Voluntariado", "texto": "Comparte tu tiempo y tus talentos como entrenador, tallerista o mentor de nuestros participantes." },
-    { "titulo": "Alianzas", "texto": "Suma tu empresa u organización para multiplicar el impacto a través de proyectos conjuntos." }
+    {
+      "titulo": "Patrocinio",
+      "texto": "Apadrina un programa o grupo y acompaña el proceso de transformación de una comunidad completa."
+    },
+    {
+      "titulo": "Donación",
+      "texto": "Tu aporte, único o recurrente, financia entrenamientos, materiales y acompañamiento profesional."
+    },
+    {
+      "titulo": "Voluntariado",
+      "texto": "Comparte tu tiempo y tus talentos como entrenador, tallerista o mentor de nuestros participantes."
+    },
+    {
+      "titulo": "Alianzas",
+      "texto": "Suma tu empresa u organización para multiplicar el impacto a través de proyectos conjuntos."
+    }
   ],
   "btnDonacion": "Quiero hacer una donación"
 }
