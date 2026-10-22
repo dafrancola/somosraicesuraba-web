@@ -8,5 +8,29 @@
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
+    <script>
+      // La pantalla de entrada de Sveltia trae textos fijos que mencionan GitHub.
+      // Aquí los reescribimos para que Fany solo vea "mi contraseña".
+      const ajustar = (raiz) => {
+        raiz.querySelectorAll('button').forEach((b) => {
+          const t = (b.textContent || '').trim();
+          if (/GitHub/i.test(t)) b.textContent = 'Entrar con mi contraseña';
+          if (/token de acceso|access token/i.test(t)) b.style.display = 'none';
+        });
+      };
+      const observar = (raiz) => {
+        ajustar(raiz);
+        new MutationObserver(() => {
+          ajustar(raiz);
+          raiz.querySelectorAll('*').forEach((el) => {
+            if (el.shadowRoot && !el.shadowRoot.__ajustado) {
+              el.shadowRoot.__ajustado = true;
+              observar(el.shadowRoot);
+            }
+          });
+        }).observe(raiz, { childList: true, subtree: true });
+      };
+      observar(document.body);
+    </script>
   </body>
 </html>
