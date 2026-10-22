@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import enc from '../data/encabezados.json';
 import config from '../data/config.json';
 import ayuda from '../data/ayudar.json';
 
@@ -11,9 +12,9 @@ const formas = ayuda.formas;
     <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
       <p class="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
         <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>
-        Súmate
+        {enc.ayudarKicker}
       </p>
-      <h1 class="font-serif text-4xl font-semibold leading-tight lg:text-5xl">¿Cómo puedes ayudar?</h1>
+      <h1 class="font-serif text-4xl font-semibold leading-tight lg:text-5xl">{enc.ayudarTitulo}</h1>
       <p class="mt-4 max-w-xl text-lg text-cream/80">
         {ayuda.intro}
       </p>
@@ -40,7 +41,7 @@ const formas = ayuda.formas;
       <p class="text-cream/85 text-lg leading-relaxed mb-8">{ayuda.cierreTexto}</p>
       <a href={`https://wa.me/${config.whatsapp}`} target="_blank" rel="noopener"
          class="inline-block bg-gold text-gold-ink font-semibold px-9 py-4 rounded-full hover:brightness-110 transition">
-        Escríbenos por WhatsApp
+        {enc.ayudarBtnWhatsapp}
       </a>
     </div>
   </section>

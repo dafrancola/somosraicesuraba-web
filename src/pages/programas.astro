@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import enc from '../data/encabezados.json';
 import datosProgramas from '../data/programas.json';
 
 const programas = datosProgramas.lineas;
@@ -13,10 +14,10 @@ const eventos = datosEventos.eventos;
     <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
       <p class="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
         <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>
-        Lo que hacemos
+        {enc.programasKicker}
       </p>
-      <h1 class="font-serif text-4xl font-semibold leading-tight lg:text-5xl">Nuestros programas</h1>
-      <p class="mt-4 max-w-xl text-lg text-cream/80">Diseñamos, organizamos y ejecutamos programas que promueven el bienestar integral de las comunidades.</p>
+      <h1 class="font-serif text-4xl font-semibold leading-tight lg:text-5xl">{enc.programasTitulo}</h1>
+      <p class="mt-4 max-w-xl text-lg text-cream/80">{enc.programasSub}</p>
     </div>
   </section>
 

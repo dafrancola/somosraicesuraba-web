@@ -10,51 +10,51 @@ const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
 
 const programas = [
   {
-    titulo: 'Deporte y recreación',
-    texto: 'Escuelas deportivas y jornadas recreativas que promueven la disciplina, el trabajo en equipo y hábitos de vida saludable.',
+    titulo: inicio.tarjetasProgramas[0].titulo,
+    texto: inicio.tarjetasProgramas[0].texto,
     icono: '<circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18M3 12h18M6.5 6.5c2 1.5 9 1.5 11 0M6.5 17.5c2-1.5 9-1.5 11 0"></path>',
   },
   {
-    titulo: 'Bienestar y salud',
-    texto: 'Acompañamiento físico y emocional, prevención y promoción de la salud para el bienestar integral de las comunidades.',
+    titulo: inicio.tarjetasProgramas[1].titulo,
+    texto: inicio.tarjetasProgramas[1].texto,
     icono: '<path d="M3 12h3l2-5 4 10 2-5h5"></path>',
   },
   {
-    titulo: 'Formación y desarrollo humano',
-    texto: 'Procesos de coaching, liderazgo y proyecto de vida que impulsan el crecimiento personal de niños, jóvenes y adultos.',
+    titulo: inicio.tarjetasProgramas[2].titulo,
+    texto: inicio.tarjetasProgramas[2].texto,
     icono: '<path d="M12 21V8"></path><path d="M12 8c0-2.8-2.2-5-5-5-.6 3 1.5 6 5 6z"></path><path d="M12 11c0-2.8 2.2-5 5-5 .6 3-1.5 6-5 6z"></path><path d="M6 21h12"></path>',
   },
   {
-    titulo: 'Cultura e integración',
-    texto: 'Espacios artísticos y culturales que celebran la identidad del Urabá y fortalecen los lazos entre las comunidades.',
+    titulo: inicio.tarjetasProgramas[3].titulo,
+    texto: inicio.tarjetasProgramas[3].texto,
     icono: '<path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>',
   },
   {
-    titulo: 'Desarrollo institucional',
-    texto: 'Fortalecimiento de organizaciones y alianzas locales para ampliar el impacto y garantizar la sostenibilidad de los programas.',
+    titulo: inicio.tarjetasProgramas[4].titulo,
+    texto: inicio.tarjetasProgramas[4].texto,
     icono: '<path d="M3 21h18M4 21V9l8-5 8 5v12"></path><path d="M9 21v-6h6v6M9 12h.01M15 12h.01"></path>',
   },
 ];
 
 const ayudar = [
   {
-    titulo: 'Patrocinio',
-    texto: 'Apadrina un programa o grupo y acompaña el proceso de transformación de una comunidad completa.',
+    titulo: inicio.tarjetasAyudar[0].titulo,
+    texto: inicio.tarjetasAyudar[0].texto,
     icono: '<path d="M12 21C7 17 3 13.5 3 9a4 4 0 0 1 7-2.6A4 4 0 0 1 21 9c0 4.5-4 8-9 12z"></path>',
   },
   {
-    titulo: 'Donación',
+    titulo: inicio.tarjetasAyudar[1].titulo,
     texto: 'Tu aporte, único o recurrente, financia implementos deportivos, actividades y acompañamiento profesional.',
     icono: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>',
   },
   {
-    titulo: 'Voluntariado',
+    titulo: inicio.tarjetasAyudar[2].titulo,
     texto: 'Comparte tu tiempo y talento como entrenador, tallerista o mentor de nuestros participantes.',
     icono: '<circle cx="9" cy="7" r="3"></circle><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"></path><path d="M16 3.5a3 3 0 0 1 0 6M21 21v-2a5 5 0 0 0-3.5-4.7"></path>',
   },
   {
-    titulo: 'Alianzas',
-    texto: 'Suma tu empresa u organización para multiplicar el impacto a través de proyectos conjuntos.',
+    titulo: inicio.tarjetasAyudar[3].titulo,
+    texto: inicio.tarjetasAyudar[3].texto,
     icono: '<path d="M11 12 8 9l-4 4v6h6l4-4"></path><path d="M13 12l3-3 4 4v6h-6"></path><path d="M8 9 12 5l4 4"></path>',
   },
 ];
@@ -70,7 +70,7 @@ const fechaCorta = (d: Date) =>
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-forest-deep/85 via-forest-deep/55 to-forest-deep/85"></div>
     <div class="mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-5 pb-16 pt-32 lg:px-8">
       <p class="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
-        <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>Urabá antioqueño · Colombia
+        <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>{inicio.kicker}
       </p>
       <h1 class="max-w-3xl font-serif text-4xl font-semibold leading-[1.1] text-cream sm:text-5xl lg:text-6xl">
         Transformamos comunidades. Inspiramos bienestar. Construimos futuro.
@@ -81,10 +81,10 @@ const fechaCorta = (d: Date) =>
       </p>
       <div class="mt-9 flex flex-wrap items-center gap-4">
         <a href="/ayudar" class="group inline-flex items-center gap-2 rounded-full bg-gold px-8 py-3.5 text-base font-semibold text-gold-ink transition-transform hover:-translate-y-0.5 hover:shadow-xl">
-          Quiero ayudar
+          {inicio.btnAyudar}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
-        <a href="/programas" class="inline-flex items-center gap-2 rounded-full border border-cream/40 px-8 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-cream/10">Conocer los programas</a>
+        <a href="/programas" class="inline-flex items-center gap-2 rounded-full border border-cream/40 px-8 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-cream/10">{inicio.btnProgramas}</a>
       </div>
     </div>
   </section>
@@ -106,7 +106,7 @@ const fechaCorta = (d: Date) =>
     <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-28">
       <div>
         <p class="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
-          <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>La fundación
+          <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>{inicio.fundacionKicker}
         </p>
         <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">
           {inicio.fundacionTitulo}
@@ -116,7 +116,7 @@ const fechaCorta = (d: Date) =>
         <p>{inicio.fundacionParrafo1}</p>
         <p>{inicio.fundacionParrafo2}</p>
         <a href="/fundacion" class="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-gold">
-          Conocer nuestra historia
+          {inicio.fundacionEnlace}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
       </div>
@@ -127,11 +127,10 @@ const fechaCorta = (d: Date) =>
   <section class="bg-sand">
     <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
       <div class="mx-auto max-w-2xl text-center">
-        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">Nuestros programas</p>
-        <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">Cinco líneas de trabajo, un mismo propósito</h2>
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">{inicio.programasKicker}</p>
+        <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">{inicio.programasTitulo}</h2>
         <p class="mt-4 text-lg leading-relaxed text-muted">
-          Iniciativas complementarias que acompañan a las personas de manera integral, desde el cuerpo
-          hasta el proyecto de vida.
+          {inicio.programasTexto}
         </p>
       </div>
       <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -147,7 +146,7 @@ const fechaCorta = (d: Date) =>
       </div>
       <div class="mt-10 text-center">
         <a href="/programas" class="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-gold">
-          Ver todos los programas y eventos
+          {inicio.programasEnlace}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
       </div>
@@ -162,7 +161,7 @@ const fechaCorta = (d: Date) =>
         <span aria-hidden="true" class="absolute -bottom-4 -right-4 hidden h-24 w-24 rounded-2xl border-2 border-terra sm:block"></span>
       </div>
       <div>
-        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">Nuestra fundadora</p>
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">{inicio.fundadoraKicker}</p>
         <blockquote class="font-serif text-2xl font-medium leading-snug text-cream lg:text-3xl">
           <span class="text-gold">“</span>Mi propósito no es organizar eventos; es crear oportunidades
           para que las personas descubran de lo que son capaces.<span class="text-gold">”</span>
@@ -185,11 +184,11 @@ const fechaCorta = (d: Date) =>
     <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-xl">
-          <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">Escritos</p>
-          <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">Historias, reflexiones y aprendizajes</h2>
+          <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">{inicio.escritosKicker}</p>
+          <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">{inicio.escritosTitulo}</h2>
         </div>
         <a href="/escritos" class="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-gold">
-          Ver todos los escritos
+          {inicio.escritosEnlace}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
       </div>
@@ -221,11 +220,10 @@ const fechaCorta = (d: Date) =>
   <section class="bg-forest text-cream">
     <div class="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
       <div class="mx-auto max-w-2xl text-center">
-        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">Cómo ayudar</p>
-        <h2 class="font-serif text-3xl font-semibold leading-tight text-cream lg:text-4xl">Cada aporte siembra una oportunidad</h2>
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">{inicio.ayudarKicker}</p>
+        <h2 class="font-serif text-3xl font-semibold leading-tight text-cream lg:text-4xl">{inicio.ayudarTitulo}</h2>
         <p class="mt-4 text-lg leading-relaxed text-cream/85">
-          Hay muchas formas de sumarte a nuestra causa. Elige la que mejor se ajuste a ti y construyamos
-          futuro juntos.
+          {inicio.ayudarTexto}
         </p>
       </div>
       <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -241,7 +239,7 @@ const fechaCorta = (d: Date) =>
       </div>
       <div class="mt-14 flex justify-center">
         <a href={`https://wa.me/${config.whatsapp}`} target="_blank" rel="noopener" class="group inline-flex items-center gap-2 rounded-full bg-gold px-9 py-4 text-base font-semibold text-gold-ink transition-transform hover:-translate-y-0.5 hover:shadow-xl">
-          Quiero hacer una donación
+          {inicio.btnDonacion}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
       </div>

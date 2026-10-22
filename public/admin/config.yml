@@ -63,15 +63,46 @@ collections:
         label: "Página de inicio"
         file: src/data/inicio.json
         fields:
+          - { name: kicker, label: "Frase pequeña sobre el título grande", widget: string }
+          - { name: btnAyudar, label: "Texto del botón amarillo", widget: string }
+          - { name: btnProgramas, label: "Texto del botón transparente", widget: string }
           - name: cifras
             label: "Las 3 cifras grandes"
             widget: list
             fields:
               - { name: valor, label: "Número (ej: +200)", widget: string }
               - { name: texto, label: "Qué significa", widget: string }
+          - { name: fundacionKicker, label: "Etiqueta de la sección fundación", widget: string }
           - { name: fundacionTitulo, label: "Título de la sección 'La fundación'", widget: string }
           - { name: fundacionParrafo1, label: "Primer párrafo", widget: text }
           - { name: fundacionParrafo2, label: "Segundo párrafo", widget: text }
+          - { name: fundacionEnlace, label: "Texto del enlace a la historia", widget: string }
+          - { name: programasKicker, label: "Etiqueta de programas", widget: string }
+          - { name: programasTitulo, label: "Título de programas", widget: string }
+          - { name: programasTexto, label: "Texto bajo el título de programas", widget: text }
+          - name: tarjetasProgramas
+            label: "Las 5 tarjetas de programas"
+            widget: list
+            allow_add: false
+            fields:
+              - { name: titulo, label: "Título", widget: string }
+              - { name: texto, label: "Texto", widget: text }
+          - { name: programasEnlace, label: "Texto del enlace a programas", widget: string }
+          - { name: fundadoraKicker, label: "Etiqueta de la fundadora", widget: string }
+          - { name: escritosKicker, label: "Etiqueta de escritos", widget: string }
+          - { name: escritosTitulo, label: "Título de escritos", widget: string }
+          - { name: escritosEnlace, label: "Texto del enlace a escritos", widget: string }
+          - { name: ayudarKicker, label: "Etiqueta de cómo ayudar", widget: string }
+          - { name: ayudarTitulo, label: "Título de cómo ayudar", widget: string }
+          - { name: ayudarTexto, label: "Texto de cómo ayudar", widget: text }
+          - name: tarjetasAyudar
+            label: "Las 4 tarjetas de ayuda"
+            widget: list
+            allow_add: false
+            fields:
+              - { name: titulo, label: "Título", widget: string }
+              - { name: texto, label: "Texto", widget: text }
+          - { name: btnDonacion, label: "Texto del botón de donación", widget: string }
       - name: fundacion
         label: "La fundación (historia, misión, valores)"
         file: src/data/fundacion.json
@@ -124,6 +155,32 @@ collections:
               - { name: texto, label: "Descripción", widget: text }
           - { name: cierreTitulo, label: "Título del cierre", widget: string }
           - { name: cierreTexto, label: "Texto del cierre", widget: text }
+      - name: encabezados
+        label: "Encabezados y botones"
+        file: src/data/encabezados.json
+        fields:
+          - { name: fundacionKicker, label: "Fundación · etiqueta", widget: string }
+          - { name: fundacionTitulo, label: "Fundación · título", widget: string }
+          - { name: fundacionSub, label: "Fundación · subtítulo", widget: string }
+          - { name: programasKicker, label: "Programas · etiqueta", widget: string }
+          - { name: programasTitulo, label: "Programas · título", widget: string }
+          - { name: programasSub, label: "Programas · subtítulo", widget: string }
+          - { name: escritosKicker, label: "Escritos · etiqueta", widget: string }
+          - { name: escritosTitulo, label: "Escritos · título", widget: string }
+          - { name: escritosSub, label: "Escritos · subtítulo", widget: string }
+          - { name: momentosKicker, label: "Momentos · etiqueta", widget: string }
+          - { name: momentosTitulo, label: "Momentos · título", widget: string }
+          - { name: momentosSub, label: "Momentos · subtítulo", widget: string }
+          - { name: ayudarKicker, label: "Cómo ayudar · etiqueta", widget: string }
+          - { name: ayudarTitulo, label: "Cómo ayudar · título", widget: string }
+          - { name: ayudarBtnWhatsapp, label: "Cómo ayudar · botón de WhatsApp", widget: string }
+          - { name: contactoKicker, label: "Contacto · etiqueta", widget: string }
+          - { name: contactoTitulo, label: "Contacto · título", widget: string }
+          - { name: contactoSub, label: "Contacto · subtítulo", widget: string }
+          - { name: contactoBtnWhatsapp, label: "Contacto · título de WhatsApp", widget: string }
+          - { name: contactoNotaWhatsapp, label: "Contacto · nota de WhatsApp", widget: string }
+          - { name: contactoLabelCorreo, label: "Contacto · etiqueta del correo", widget: string }
+          - { name: contactoLabelUbicacion, label: "Contacto · etiqueta de ubicación", widget: string }
 
   - name: apariencia
     label: "Logo y fotos de la página"
@@ -138,6 +195,10 @@ collections:
           - { name: fotoFundadora, label: "Tu foto (sección de la fundadora)", widget: image, hint: "Tu retrato. Mejor vertical." }
           - { name: lema, label: "Frase principal de la portada", widget: string }
           - { name: descripcion, label: "Descripción corta de la fundación", widget: text }
+          - { name: botonDonar, label: "Texto del botón Donar (menú)", widget: string }
+          - { name: footerDescripcion, label: "Descripción del pie de página", widget: text }
+          - { name: footerFrase, label: "Frase final del pie de página", widget: string }
+          - { name: telefonoVisible, label: "Teléfono como se muestra (con espacios)", widget: string }
           - { name: whatsapp, label: "WhatsApp (con 57 adelante, sin espacios)", widget: string, hint: "Ejemplo: 573134502936" }
           - { name: email, label: "Correo", widget: string }
           - { name: municipio, label: "Municipio", widget: string }

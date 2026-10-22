@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import enc from '../data/encabezados.json';
 import f from '../data/fundacion.json';
 import config from '../data/config.json';
 ---
@@ -9,10 +10,10 @@ import config from '../data/config.json';
     <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
       <p class="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
         <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>
-        Quiénes somos
+        {enc.fundacionKicker}
       </p>
-      <h1 class="font-serif text-4xl font-semibold leading-tight lg:text-5xl">La fundación</h1>
-      <p class="mt-4 max-w-xl text-lg text-cream/80">Deporte, bienestar y desarrollo humano para transformar el Urabá.</p>
+      <h1 class="font-serif text-4xl font-semibold leading-tight lg:text-5xl">{enc.fundacionTitulo}</h1>
+      <p class="mt-4 max-w-xl text-lg text-cream/80">{enc.fundacionSub}</p>
     </div>
   </section>
 
