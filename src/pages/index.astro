@@ -7,6 +7,7 @@ export const prerender = false;
 
 const config = await datos('config');
 const inicio = await datos('inicio');
+const fotos = await datos('fotos');
 cachePublico(Astro.response.headers);
 
 const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
@@ -71,7 +72,7 @@ const fechaCorta = (d: Date) =>
 <Base transparentNav={true}>
   <!-- HERO -->
   <section class="relative isolate min-h-[92vh] w-full overflow-hidden">
-    <img src={config.fotoPortada} alt="Niñas y niños del Urabá antioqueño practicando deporte al aire libre" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <img src={fotos.fotoPortada} alt="Niñas y niños del Urabá antioqueño practicando deporte al aire libre" class="absolute inset-0 -z-10 h-full w-full object-cover" />
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-forest-deep/85 via-forest-deep/55 to-forest-deep/85"></div>
     <div class="mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-5 pb-16 pt-32 lg:px-8">
       <p class="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
@@ -162,7 +163,7 @@ const fechaCorta = (d: Date) =>
   <section class="bg-forest-deep text-cream">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8 lg:py-28">
       <div class="relative">
-        <img src={config.fotoFundadora} alt="Ester Fany Arias Quintero, fundadora" class="aspect-[4/5] w-full rounded-2xl object-cover shadow-2xl" />
+        <img src={fotos.fotoFundadora} alt="Ester Fany Arias Quintero, fundadora" class="aspect-[4/5] w-full rounded-2xl object-cover shadow-2xl" />
         <span aria-hidden="true" class="absolute -bottom-4 -right-4 hidden h-24 w-24 rounded-2xl border-2 border-terra sm:block"></span>
       </div>
       <div>

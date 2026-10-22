@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { datos } from '../lib/datos';
 
 const config = await datos('config');
+const fotos = await datos('fotos');
 
 interface Props {
   title?: string;
@@ -41,8 +42,8 @@ const nav = [
       : 'sticky top-0 z-50 bg-forest-deep shadow-md'}>
       <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
         <a href="/" class="flex items-center gap-2.5">
-          {config.logo ? (
-            <img src={config.logo} alt="Logo de la fundación" class="h-10 w-10 rounded-full object-cover" />
+          {fotos.logo ? (
+            <img src={fotos.logo} alt="Logo de la fundación" class="h-10 w-10 rounded-full object-cover" />
           ) : (
             <span class="grid h-9 w-9 place-items-center rounded-full border-2 border-cream text-cream">
               <span class="font-serif text-lg leading-none">R</span>
@@ -76,8 +77,8 @@ const nav = [
         <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div class="flex items-center gap-2.5">
-              {config.logo ? (
-                <img src={config.logo} alt="Logo de la fundación" class="h-10 w-10 rounded-full object-cover" />
+              {fotos.logo ? (
+                <img src={fotos.logo} alt="Logo de la fundación" class="h-10 w-10 rounded-full object-cover" />
               ) : (
                 <span class="grid h-9 w-9 place-items-center rounded-full border-2 border-cream">
                   <span class="font-serif text-lg leading-none">R</span>

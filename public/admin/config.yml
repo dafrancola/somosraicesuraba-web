@@ -68,9 +68,22 @@ collections:
               - { name: texto, label: "Texto", widget: text }
           - { name: btnDonacion, label: "Texto del botón de donación", widget: string }
 
-  # 2 ─ LA FUNDACIÓN
+  # 2 ─ FOTOS
+  - name: fotos
+    label: "2. Fotos de la página"
+    description: "Todas las fotos de la página en un solo lugar. Toca la foto que quieras cambiar, sube la nueva y dale Publicar."
+    files:
+      - name: fotos
+        label: "Fotos de la página"
+        file: src/data/fotos.json
+        fields:
+          - { name: logo, label: "1) Logo (círculo del menú y pie de página)", widget: image, required: false, hint: "Al subirlo reemplaza la letra R. Mejor cuadrado, fondo transparente." }
+          - { name: fotoPortada, label: "2) Foto grande de la portada", widget: image, hint: "La primera foto que ve la gente al entrar. Horizontal y con buena luz." }
+          - { name: fotoFundadora, label: "3) Foto de la fundadora (inicio y página La fundación)", widget: image, hint: "Tu retrato. Mejor vertical, de la cintura hacia arriba." }
+
+  # 3 ─ LA FUNDACIÓN
   - name: fundacion
-    label: "2. La fundación"
+    label: "3. La fundación"
     description: "Historia, misión, visión, valores y la sección de la fundadora."
     files:
       - name: fundacion
@@ -94,7 +107,7 @@ collections:
 
   # 3 ─ PROGRAMAS
   - name: programas
-    label: "3. Programas"
+    label: "4. Programas"
     description: "Las 5 líneas de trabajo y los eventos destacados."
     files:
       - name: lineas
@@ -121,7 +134,7 @@ collections:
 
   # 4 ─ ESCRITOS
   - name: escritos
-    label: "4. Mis escritos"
+    label: "5. Mis escritos"
     label_singular: "escrito"
     description: "Tus historias y reflexiones. Toca 'Crear' para empezar una nueva, y 'Publicar' cuando esté lista."
     folder: src/content/escritos
@@ -144,7 +157,7 @@ collections:
 
   # 5 ─ MOMENTOS
   - name: momentos
-    label: "5. Momentos de mis redes"
+    label: "6. Momentos de mis redes"
     label_singular: "momento"
     description: "Comparte en la página tus mejores publicaciones de Instagram, TikTok, Facebook o YouTube. Copia el enlace de la publicación, pégalo aquí y publica."
     folder: src/content/momentos
@@ -159,7 +172,7 @@ collections:
 
   # 6 ─ CÓMO AYUDAR
   - name: ayudar
-    label: "6. Cómo ayudar"
+    label: "7. Cómo ayudar"
     description: "Las formas de apoyar a la fundación."
     files:
       - name: ayudar
@@ -178,16 +191,13 @@ collections:
 
   # 7 ─ CONTACTO, LOGO Y REDES
   - name: contacto
-    label: "7. Contacto, logo y redes"
-    description: "Logo, fotos principales, WhatsApp, correo, redes sociales y textos del pie de página."
+    label: "8. Contacto y redes"
+    description: "WhatsApp, correo, redes sociales y textos del pie de página."
     files:
       - name: config
         label: "Logo, fotos y datos de contacto"
         file: src/data/config.json
         fields:
-          - { name: logo, label: "Logo de la fundación", widget: image, required: false, hint: "Sube tu logo y reemplaza automáticamente la letra R del círculo. Mejor si es cuadrado." }
-          - { name: fotoPortada, label: "Foto grande de la portada", widget: image, hint: "La foto que se ve al abrir la página. Mejor horizontal y con buena luz." }
-          - { name: fotoFundadora, label: "Tu foto (sección de la fundadora)", widget: image, hint: "Tu retrato. Mejor vertical." }
           - { name: lema, label: "Frase principal de la portada", widget: string }
           - { name: descripcion, label: "Descripción corta de la fundación", widget: text }
           - { name: botonDonar, label: "Texto del botón Donar (menú)", widget: string }
@@ -207,7 +217,7 @@ collections:
 
   # 8 ─ ENCABEZADOS Y BOTONES
   - name: encabezados
-    label: "8. Encabezados y botones"
+    label: "9. Encabezados y botones"
     description: "Los títulos de cada página interna y los textos de los botones."
     files:
       - name: encabezados

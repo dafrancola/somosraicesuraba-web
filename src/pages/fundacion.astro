@@ -6,6 +6,7 @@ export const prerender = false;
 const enc = await datos('encabezados');
 const f = await datos('fundacion');
 const config = await datos('config');
+const fotos = await datos('fotos');
 cachePublico(Astro.response.headers);
 ---
 
@@ -56,8 +57,8 @@ cachePublico(Astro.response.headers);
   <section class="bg-bosque text-white">
     <div class="max-w-3xl mx-auto px-4 py-16">
       <h2 class="font-serif text-3xl font-semibold mb-6">Nuestra fundadora</h2>
-      {config.fotoFundadora && (
-        <img src={config.fotoFundadora} alt={f.fundadoraNombre} class="w-40 h-40 rounded-2xl object-cover mb-6 shadow-xl" />
+      {fotos.fotoFundadora && (
+        <img src={fotos.fotoFundadora} alt={f.fundadoraNombre} class="w-40 h-40 rounded-2xl object-cover mb-6 shadow-xl" />
       )}
       <p class="text-cream text-lg font-semibold mb-1">{f.fundadoraNombre}</p>
       <p class="text-gold text-sm uppercase tracking-wide mb-6">{f.fundadoraCargo}</p>

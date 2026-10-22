@@ -3,6 +3,7 @@
 // si GitHub no responde (resiliencia ante caídas).
 
 import configLocal from '../data/config.json';
+import fotosLocal from '../data/fotos.json';
 import inicioLocal from '../data/inicio.json';
 import fundacionLocal from '../data/fundacion.json';
 import programasLocal from '../data/programas.json';
@@ -12,6 +13,7 @@ import encabezadosLocal from '../data/encabezados.json';
 
 const locales: Record<string, unknown> = {
   config: configLocal,
+  fotos: fotosLocal,
   inicio: inicioLocal,
   fundacion: fundacionLocal,
   programas: programasLocal,
