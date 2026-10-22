@@ -82,6 +82,18 @@ collections:
           - { name: logo, label: "1) Logo (círculo del menú y pie de página)", widget: image, required: false, hint: "Al subirlo reemplaza la letra R. Mejor cuadrado, fondo transparente." }
           - { name: fotoPortada, label: "2) Foto grande de la portada", widget: image, hint: "La primera foto que ve la gente al entrar. Horizontal y con buena luz." }
           - { name: fotoFundadora, label: "3) Foto de la fundadora (inicio y página La fundación)", widget: image, hint: "Tu retrato. Mejor vertical, de la cintura hacia arriba." }
+      - name: fotosEventos
+        label: "Fotos de los eventos (carrusel del inicio)"
+        file: src/data/eventos.json
+        fields:
+          - { name: titulo, label: "Título de la sección de eventos", widget: string }
+          - name: eventos
+            label: "Eventos (cada uno con su foto)"
+            widget: list
+            fields:
+              - { name: titulo, label: "Nombre del evento", widget: string }
+              - { name: texto, label: "Descripción corta", widget: text }
+              - { name: imagen, label: "FOTO del evento", widget: image, required: false, hint: "Horizontal, buena luz. Esta foto sale en el carrusel del inicio y en la página de Programas." }
 
   # 3 ─ LA FUNDACIÓN
   - name: fundacion
