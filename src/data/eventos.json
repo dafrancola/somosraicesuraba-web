@@ -1,10 +1,30 @@
 {
   "titulo": "Eventos de gran recordación",
   "eventos": [
-    { "titulo": "Ibáñez en movimiento", "texto": "Programa activo en tres municipios, con más de 200 participantes por grupo." },
-    { "titulo": "Torneo 16 Mejores Urabá", "texto": "Dos versiones realizadas en 2026 con gran éxito: Apartadó y Mutatá, con amplia asistencia y apoyo." },
-    { "titulo": "Cambio de armas por goles", "texto": "Junto a la Policía Nacional: cinco encuentros con charlas y un partido entre pandilleros y policías." },
-    { "titulo": "Encuentros de adulto mayor", "texto": "Espacios de baile, danza y manualidades para el bienestar de nuestros mayores." },
-    { "titulo": "Nutriendo Sueños (Turbo)", "texto": "70 deportistas atendidos 3 veces por semana con almuerzo y kit complementario, junto al instituto de deportes y la empresa privada." }
+    {
+      "titulo": "Ibáñez en movimiento",
+      "texto": "Programa activo en tres municipios, con más de 200 participantes por grupo.",
+      "imagen": ""
+    },
+    {
+      "titulo": "Torneo 16 Mejores Urabá",
+      "texto": "Dos versiones realizadas en 2026 con gran éxito: Apartadó y Mutatá, con amplia asistencia y apoyo.",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cambio de armas por goles",
+      "texto": "Junto a la Policía Nacional: cinco encuentros con charlas y un partido entre pandilleros y policías.",
+      "imagen": ""
+    },
+    {
+      "titulo": "Encuentros de adulto mayor",
+      "texto": "Espacios de baile, danza y manualidades para el bienestar de nuestros mayores.",
+      "imagen": ""
+    },
+    {
+      "titulo": "Nutriendo Sueños (Turbo)",
+      "texto": "70 deportistas atendidos 3 veces por semana con almuerzo y kit complementario, junto al instituto de deportes y la empresa privada.",
+      "imagen": ""
+    }
   ]
 }

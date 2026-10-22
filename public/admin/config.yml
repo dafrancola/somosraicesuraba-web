@@ -71,7 +71,7 @@ collections:
   # 2 ─ FOTOS
   - name: fotos
     label: "2. Fotos de la página"
-    description: "Todas las fotos de la página en un solo lugar. Toca la foto que quieras cambiar, sube la nueva y dale Publicar."
+    description: "Las fotos principales de la página. Las OTRAS fotos se cambian en su propia sección: la de cada ESCRITO dentro del escrito (sección 5), la de cada EVENTO dentro del evento (sección 4), y los MOMENTOS muestran la publicación de la red social."
     files:
       - name: fotos
         label: "Fotos de la página"
@@ -131,6 +131,7 @@ collections:
             fields:
               - { name: titulo, label: "Nombre del evento", widget: string }
               - { name: texto, label: "Descripción corta", widget: text }
+              - { name: imagen, label: "Foto del evento (opcional)", widget: image, required: false, hint: "Una foto horizontal del evento. Si no subes, se muestra solo el texto." }
 
   # 4 ─ ESCRITOS
   - name: escritos

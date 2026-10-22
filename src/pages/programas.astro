@@ -44,9 +44,14 @@ cachePublico(Astro.response.headers);
       <h2 class="font-serif text-3xl font-semibold text-forest mb-8">{datosEventos.titulo}</h2>
       <div class="space-y-5">
         {eventos.map((e) => (
-          <div class="border-l-4 border-hoja bg-crema rounded-r-xl p-5">
-            <h3 class="font-serif font-semibold text-forest">{e.titulo}</h3>
-            <p class="text-gray-600 mt-1">{e.texto}</p>
+          <div class="border-l-4 border-hoja bg-crema rounded-r-xl p-5 flex gap-5 items-start">
+            {e.imagen && (
+              <img src={e.imagen} alt={e.titulo} class="w-28 h-20 rounded-lg object-cover shrink-0" />
+            )}
+            <div>
+              <h3 class="font-serif font-semibold text-forest">{e.titulo}</h3>
+              <p class="text-gray-600 mt-1">{e.texto}</p>
+            </div>
           </div>
         ))}
       </div>
