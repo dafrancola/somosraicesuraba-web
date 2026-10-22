@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import enc from '../data/encabezados.json';
-import datosProgramas from '../data/programas.json';
+import { datos, cachePublico } from '../lib/datos';
 
-const programas = datosProgramas.lineas;
-import datosEventos from '../data/eventos.json';
-
+export const prerender = false;
+const enc = await datos('encabezados');
+const programas = (await datos('programas')).lineas;
+const datosEventos = await datos('eventos');
 const eventos = datosEventos.eventos;
+cachePublico(Astro.response.headers);
 ---
 
 <Base title="Programas" description="Programas deportivos, de bienestar, formación, cultura y desarrollo institucional de la Fundación Somos Raíces Urabá.">

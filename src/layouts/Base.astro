@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
-import config from '../data/config.json';
+import { datos } from '../lib/datos';
+
+const config = await datos('config');
 
 interface Props {
   title?: string;

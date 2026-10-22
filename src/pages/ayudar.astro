@@ -1,10 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import enc from '../data/encabezados.json';
-import config from '../data/config.json';
-import ayuda from '../data/ayudar.json';
+import { datos, cachePublico } from '../lib/datos';
 
+export const prerender = false;
+const enc = await datos('encabezados');
+const config = await datos('config');
+const ayuda = await datos('ayudar');
 const formas = ayuda.formas;
+cachePublico(Astro.response.headers);
 ---
 
 <Base title="Cómo ayudar" description="Patrocina, dona, sé voluntario o crea una alianza con la Fundación Somos Raíces Urabá.">

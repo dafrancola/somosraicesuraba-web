@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import enc from '../data/encabezados.json';
-import config from '../data/config.json';
+import { datos, cachePublico } from '../lib/datos';
+
+export const prerender = false;
+const enc = await datos('encabezados');
+const config = await datos('config');
+cachePublico(Astro.response.headers);
 ---
 
 <Base title="Contacto" description="Contáctanos y súmate a la Fundación Somos Raíces Urabá.">

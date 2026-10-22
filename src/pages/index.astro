@@ -1,8 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import config from '../data/config.json';
-import inicio from '../data/inicio.json';
+import { datos, cachePublico } from '../lib/datos';
+
+export const prerender = false;
+
+const config = await datos('config');
+const inicio = await datos('inicio');
+cachePublico(Astro.response.headers);
 
 const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())

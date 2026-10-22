@@ -1,8 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import enc from '../data/encabezados.json';
-import f from '../data/fundacion.json';
-import config from '../data/config.json';
+import { datos, cachePublico } from '../lib/datos';
+
+export const prerender = false;
+const enc = await datos('encabezados');
+const f = await datos('fundacion');
+const config = await datos('config');
+cachePublico(Astro.response.headers);
 ---
 
 <Base title="La fundación" description="Historia, misión, visión y valores de la Fundación Somos Raíces Urabá.">
