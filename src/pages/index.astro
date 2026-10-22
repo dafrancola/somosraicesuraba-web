@@ -71,64 +71,54 @@ const fechaCorta = (d: Date) =>
 ---
 
 <Base transparentNav={true}>
-  <!-- HERO -->
-  <section class="relative isolate min-h-[92vh] w-full overflow-hidden">
-    <img src={fotos.fotoPortada} alt="Niñas y niños del Urabá antioqueño practicando deporte al aire libre" class="absolute inset-0 -z-10 h-full w-full object-cover" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-forest-deep/85 via-forest-deep/55 to-forest-deep/85"></div>
-    <div class="mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-5 pb-16 pt-32 lg:px-8">
-      <p class="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
-        <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>{inicio.kicker}
-      </p>
-      <h1 class="max-w-3xl font-serif text-4xl font-semibold leading-[1.1] text-cream sm:text-5xl lg:text-6xl">
-        Transformamos comunidades. Inspiramos bienestar. Construimos futuro.
-      </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-cream/85">
-        Somos una fundación de deporte, bienestar y desarrollo humano. A través del juego, la formación
-        y el acompañamiento, creamos oportunidades para que cada persona descubra todo su potencial.
-      </p>
-      <div class="mt-9 flex flex-wrap items-center gap-4">
-        <a href="/ayudar" class="group inline-flex items-center gap-2 rounded-full bg-gold px-8 py-3.5 text-base font-semibold text-gold-ink transition-transform hover:-translate-y-0.5 hover:shadow-xl">
-          {inicio.btnAyudar}
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-        </a>
-        <a href="/programas" class="inline-flex items-center gap-2 rounded-full border border-cream/40 px-8 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-cream/10">{inicio.btnProgramas}</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CARRUSEL DE EVENTOS -->
-  <section class="bg-forest-deep">
-    <div class="pt-10 pb-0 text-center">
-      <div class="mx-auto max-w-2xl px-5 mb-8">
-        <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">{inicio.eventosKicker}</p>
-        <h2 class="font-serif text-3xl font-semibold leading-tight text-cream lg:text-4xl">{inicio.eventosTitulo}</h2>
-      </div>
-      </div>
-    <div id="carrusel" class="relative overflow-hidden w-full">
-        <div id="pista" class="flex transition-transform duration-700 ease-in-out">
-          {eventosCarrusel.map((e) => (
-            <div class="relative w-full shrink-0 h-[55vh] md:h-[70vh]">
-              {e.imagen ? (
-                <img src={e.imagen} alt={e.titulo} class="absolute inset-0 h-full w-full object-cover" />
-              ) : (
-                <div class="absolute inset-0 bg-gradient-to-br from-forest to-forest-deep"></div>
-              )}
-              <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/30 to-transparent"></div>
-              <div class="absolute inset-x-0 bottom-0 p-7 md:p-10">
-                <h3 class="font-serif text-2xl md:text-3xl font-semibold text-cream">{e.titulo}</h3>
-                <p class="mt-2 max-w-2xl text-cream/85 md:text-lg">{e.texto}</p>
-              </div>
-            </div>
-          ))}
+  <!-- HERO CARRUSEL: portada + eventos, lo primero que se ve -->
+  <section id="carrusel" class="relative isolate min-h-[92vh] w-full overflow-hidden bg-forest-deep">
+    <div id="pista" class="flex h-[92vh] transition-transform duration-700 ease-in-out">
+      <!-- Lámina 1: la portada -->
+      <div class="relative w-full shrink-0 h-full">
+        <img src={fotos.fotoPortada} alt="Portada de la fundación" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-b from-forest-deep/85 via-forest-deep/55 to-forest-deep/85"></div>
+        <div class="relative mx-auto flex h-full max-w-6xl flex-col justify-center px-5 pb-16 pt-32 lg:px-8">
+          <p class="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+            <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>{inicio.kicker}
+          </p>
+          <h1 class="max-w-3xl font-serif text-4xl font-semibold leading-[1.1] text-cream sm:text-5xl lg:text-6xl">{config.lema}</h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-cream/85">{config.descripcion}</p>
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="/ayudar" class="group inline-flex items-center gap-2 rounded-full bg-gold px-8 py-3.5 text-base font-semibold text-gold-ink transition-transform hover:-translate-y-0.5 hover:shadow-xl">
+              {inicio.btnAyudar}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a href="/programas" class="inline-flex items-center gap-2 rounded-full border border-cream/40 px-8 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-cream/10">{inicio.btnProgramas}</a>
+          </div>
         </div>
-        <button id="ant" aria-label="Anterior" class="absolute left-4 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full bg-cream/90 text-forest shadow hover:bg-cream">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <button id="sig" aria-label="Siguiente" class="absolute right-4 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full bg-cream/90 text-forest shadow hover:bg-cream">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-      <div id="puntos" class="absolute bottom-4 right-6 flex gap-2"></div>
+      </div>
+      <!-- Láminas 2+: eventos realizados -->
+      {eventosCarrusel.map((e) => (
+        <div class="relative w-full shrink-0 h-full">
+          {e.imagen ? (
+            <img src={e.imagen} alt={e.titulo} class="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            <div class="absolute inset-0 bg-gradient-to-br from-forest to-forest-deep"></div>
+          )}
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/95 via-forest-deep/40 to-forest-deep/30"></div>
+          <div class="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-24 lg:px-8">
+            <p class="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+              <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>{inicio.eventosKicker}
+            </p>
+            <h2 class="max-w-3xl font-serif text-3xl font-semibold leading-tight text-cream sm:text-4xl lg:text-5xl">{e.titulo}</h2>
+            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-cream/85">{e.texto}</p>
+          </div>
+        </div>
+      ))}
     </div>
+    <button id="ant" aria-label="Anterior" class="absolute left-4 top-1/2 z-10 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full bg-cream/90 text-forest shadow hover:bg-cream">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button id="sig" aria-label="Siguiente" class="absolute right-4 top-1/2 z-10 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full bg-cream/90 text-forest shadow hover:bg-cream">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div id="puntos" class="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 flex gap-2.5"></div>
   </section>
   <script is:inline>
     (() => {
@@ -140,7 +130,7 @@ const fechaCorta = (d: Date) =>
       for (let n = 0; n < total; n++) {
         const p = document.createElement('button');
         p.className = 'h-2.5 w-2.5 rounded-full bg-cream/50 transition';
-        p.setAttribute('aria-label', 'Ir al evento ' + (n + 1));
+        p.setAttribute('aria-label', n === 0 ? 'Portada' : 'Evento ' + n);
         p.addEventListener('click', () => { ir(n); reiniciar(); });
         puntos.appendChild(p);
       }
@@ -151,7 +141,7 @@ const fechaCorta = (d: Date) =>
         });
       };
       const ir = (n) => { i = (n + total) % total; pintar(); };
-      const reiniciar = () => { clearInterval(timer); timer = setInterval(() => ir(i + 1), 5000); };
+      const reiniciar = () => { clearInterval(timer); timer = setInterval(() => ir(i + 1), 6000); };
       document.getElementById('ant').addEventListener('click', () => { ir(i - 1); reiniciar(); });
       document.getElementById('sig').addEventListener('click', () => { ir(i + 1); reiniciar(); });
       pintar(); reiniciar();
