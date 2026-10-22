@@ -1,0 +1,10 @@
+{
+  "cifras": [
+    { "valor": "+200", "texto": "participantes por grupo" },
+    { "valor": "5", "texto": "líneas de programas" },
+    { "valor": "3", "texto": "municipios del Urabá" }
+  ],
+  "fundacionTitulo": "Sembramos raíces para que las comunidades del Urabá florezcan",
+  "fundacionParrafo1": "La Fundación Somos Raíces Urabá nace del convencimiento de que el deporte y el bienestar son motores de transformación social. Trabajamos con niñas, niños, jóvenes y familias para fortalecer el tejido humano de la región.",
+  "fundacionParrafo2": "Cada programa combina actividad física, formación integral y acompañamiento emocional, creando espacios seguros donde las personas crecen, se reconocen y construyen un proyecto de vida con propósito."
+}

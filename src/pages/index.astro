@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import config from '../data/config.json';
+import inicio from '../data/inicio.json';
 
 const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
@@ -91,18 +92,12 @@ const fechaCorta = (d: Date) =>
   <!-- CIFRAS -->
   <section class="bg-forest text-cream">
     <div class="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-cream/15 px-5 py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
-      <div class="flex flex-col items-center gap-1 px-4 py-8 text-center">
-        <span class="font-serif text-4xl font-semibold text-gold lg:text-5xl">+200</span>
-        <span class="text-sm font-medium uppercase tracking-wide text-cream/80">participantes por grupo</span>
-      </div>
-      <div class="flex flex-col items-center gap-1 px-4 py-8 text-center">
-        <span class="font-serif text-4xl font-semibold text-gold lg:text-5xl">5</span>
-        <span class="text-sm font-medium uppercase tracking-wide text-cream/80">líneas de programas</span>
-      </div>
-      <div class="flex flex-col items-center gap-1 px-4 py-8 text-center">
-        <span class="font-serif text-4xl font-semibold text-gold lg:text-5xl">3</span>
-        <span class="text-sm font-medium uppercase tracking-wide text-cream/80">municipios del Urabá</span>
-      </div>
+      {inicio.cifras.map((c) => (
+        <div class="flex flex-col items-center gap-1 px-4 py-8 text-center">
+          <span class="font-serif text-4xl font-semibold text-gold lg:text-5xl">{c.valor}</span>
+          <span class="text-sm font-medium uppercase tracking-wide text-cream/80">{c.texto}</span>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -114,20 +109,12 @@ const fechaCorta = (d: Date) =>
           <span class="flex w-12 overflow-hidden rounded-full"><span class="h-[3px] w-1/3 bg-hoja"></span><span class="h-[3px] w-1/3 bg-gold"></span><span class="h-[3px] w-1/3 bg-terra"></span></span>La fundación
         </p>
         <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">
-          Sembramos raíces para que las comunidades del Urabá florezcan
+          {inicio.fundacionTitulo}
         </h2>
       </div>
       <div class="space-y-5 text-lg leading-relaxed text-muted">
-        <p>
-          La Fundación Somos Raíces Urabá nace del convencimiento de que el deporte y el bienestar son
-          motores de transformación social. Trabajamos con niñas, niños, jóvenes y familias para
-          fortalecer el tejido humano de la región.
-        </p>
-        <p>
-          Cada programa combina actividad física, formación integral y acompañamiento emocional, creando
-          espacios seguros donde las personas crecen, se reconocen y construyen un proyecto de vida con
-          propósito.
-        </p>
+        <p>{inicio.fundacionParrafo1}</p>
+        <p>{inicio.fundacionParrafo2}</p>
         <a href="/fundacion" class="group inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-gold">
           Conocer nuestra historia
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>

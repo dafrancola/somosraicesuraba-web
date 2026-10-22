@@ -1,29 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import config from '../data/config.json';
+import ayuda from '../data/ayudar.json';
 
-const formas = [
-  {
-    titulo: 'Conviértete en patrocinador',
-    texto: 'Apoya nuestros programas deportivos, culturales, educativos y sociales. Tu empresa fortalece su responsabilidad social y genera impacto positivo en cientos de familias.',
-  },
-  {
-    titulo: 'Realiza una donación',
-    texto: 'Cada aporte nos permite ampliar la cobertura de nuestros proyectos, adquirir implementos deportivos, desarrollar actividades comunitarias y crear nuevas oportunidades.',
-  },
-  {
-    titulo: 'Sé voluntario',
-    texto: 'Comparte tu tiempo, conocimientos y talento en la organización de eventos, procesos formativos y actividades comunitarias.',
-  },
-  {
-    titulo: 'Crea una alianza con nosotros',
-    texto: 'Empresas, alcaldías, instituciones educativas y organizaciones: construyamos proyectos conjuntos que promuevan el bienestar y el desarrollo de nuestras comunidades.',
-  },
-  {
-    titulo: 'Difunde nuestra misión',
-    texto: 'Comparte nuestros proyectos en tus redes y habla de nuestras iniciativas. Cada persona que conoce nuestra labor puede convertirse en un nuevo aliado.',
-  },
-];
+const formas = ayuda.formas;
 ---
 
 <Base title="Cómo ayudar" description="Patrocina, dona, sé voluntario o crea una alianza con la Fundación Somos Raíces Urabá.">
@@ -35,8 +15,7 @@ const formas = [
       </p>
       <h1 class="font-serif text-4xl font-semibold leading-tight lg:text-5xl">¿Cómo puedes ayudar?</h1>
       <p class="mt-4 max-w-xl text-lg text-cream/80">
-        Las grandes transformaciones se construyen cuando las personas, las empresas y las instituciones
-        unen esfuerzos por un mismo propósito.
+        {ayuda.intro}
       </p>
     </div>
   </section>
@@ -57,11 +36,8 @@ const formas = [
 
   <section class="bg-bosque text-white">
     <div class="max-w-3xl mx-auto px-4 py-14 text-center">
-      <h2 class="font-serif text-3xl font-semibold mb-4">Tu apoyo transforma vidas</h2>
-      <p class="text-cream/85 text-lg leading-relaxed mb-8">
-        Cada aporte, cada alianza y cada acción cuentan. Juntos podemos seguir transformando el presente
-        y construyendo un mejor futuro para Urabá y Colombia.
-      </p>
+      <h2 class="font-serif text-3xl font-semibold mb-4">{ayuda.cierreTitulo}</h2>
+      <p class="text-cream/85 text-lg leading-relaxed mb-8">{ayuda.cierreTexto}</p>
       <a href={`https://wa.me/${config.whatsapp}`} target="_blank" rel="noopener"
          class="inline-block bg-gold text-gold-ink font-semibold px-9 py-4 rounded-full hover:brightness-110 transition">
         Escríbenos por WhatsApp

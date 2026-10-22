@@ -1,0 +1,12 @@
+{
+  "intro": "Las grandes transformaciones se construyen cuando las personas, las empresas y las instituciones unen esfuerzos por un mismo propósito.",
+  "formas": [
+    { "titulo": "Conviértete en patrocinador", "texto": "Apoya nuestros programas deportivos, culturales, educativos y sociales. Tu empresa fortalece su responsabilidad social y genera impacto positivo en cientos de familias." },
+    { "titulo": "Realiza una donación", "texto": "Cada aporte nos permite ampliar la cobertura de nuestros proyectos, adquirir implementos deportivos, desarrollar actividades comunitarias y crear nuevas oportunidades." },
+    { "titulo": "Sé voluntario", "texto": "Comparte tu tiempo, conocimientos y talento en la organización de eventos, procesos formativos y actividades comunitarias." },
+    { "titulo": "Crea una alianza con nosotros", "texto": "Empresas, alcaldías, instituciones educativas y organizaciones: construyamos proyectos conjuntos que promuevan el bienestar y el desarrollo de nuestras comunidades." },
+    { "titulo": "Difunde nuestra misión", "texto": "Comparte nuestros proyectos en tus redes y habla de nuestras iniciativas. Cada persona que conoce nuestra labor puede convertirse en un nuevo aliado." }
+  ],
+  "cierreTitulo": "Tu apoyo transforma vidas",
+  "cierreTexto": "Cada aporte, cada alianza y cada acción cuentan. Juntos podemos seguir transformando el presente y construyendo un mejor futuro para Urabá y Colombia."
+}

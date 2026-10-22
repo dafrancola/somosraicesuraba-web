@@ -1,29 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import programas from '../data/programas.json';
+import datosProgramas from '../data/programas.json';
 
-const eventos = [
-  {
-    titulo: 'Ibáñez en movimiento',
-    texto: 'Programa activo en tres municipios, con más de 200 participantes por grupo.',
-  },
-  {
-    titulo: 'Torneo 16 Mejores Urabá',
-    texto: 'Dos versiones realizadas en 2026 con gran éxito: Apartadó y Mutatá, con amplia asistencia y apoyo.',
-  },
-  {
-    titulo: 'Cambio de armas por goles',
-    texto: 'Junto a la Policía Nacional: cinco encuentros con charlas y un partido entre pandilleros y policías.',
-  },
-  {
-    titulo: 'Encuentros de adulto mayor',
-    texto: 'Espacios de baile, danza y manualidades para el bienestar de nuestros mayores.',
-  },
-  {
-    titulo: 'Nutriendo Sueños (Turbo)',
-    texto: '70 deportistas atendidos 3 veces por semana con almuerzo y kit complementario, junto al instituto de deportes y la empresa privada.',
-  },
-];
+const programas = datosProgramas.lineas;
+import datosEventos from '../data/eventos.json';
+
+const eventos = datosEventos.eventos;
 ---
 
 <Base title="Programas" description="Programas deportivos, de bienestar, formación, cultura y desarrollo institucional de la Fundación Somos Raíces Urabá.">
@@ -57,7 +39,7 @@ const eventos = [
 
   <section class="bg-white border-y border-arena">
     <div class="max-w-5xl mx-auto px-4 py-14">
-      <h2 class="font-serif text-3xl font-semibold text-forest mb-8">Eventos de gran recordación</h2>
+      <h2 class="font-serif text-3xl font-semibold text-forest mb-8">{datosEventos.titulo}</h2>
       <div class="space-y-5">
         {eventos.map((e) => (
           <div class="border-l-4 border-hoja bg-crema rounded-r-xl p-5">

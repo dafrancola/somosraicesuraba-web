@@ -55,6 +55,76 @@ collections:
       - { name: draft, label: "Guardar como borrador (nadie lo ve todavía)", widget: boolean, default: false }
       - { name: body, label: "Nota (opcional, no se muestra)", widget: markdown, required: false }
 
+  - name: textos
+    label: "Textos de la página"
+    description: "Aquí editas lo que dice cada sección de la página. Cambias el texto, tocas Publicar y en un minuto se actualiza."
+    files:
+      - name: inicio
+        label: "Página de inicio"
+        file: src/data/inicio.json
+        fields:
+          - name: cifras
+            label: "Las 3 cifras grandes"
+            widget: list
+            fields:
+              - { name: valor, label: "Número (ej: +200)", widget: string }
+              - { name: texto, label: "Qué significa", widget: string }
+          - { name: fundacionTitulo, label: "Título de la sección 'La fundación'", widget: string }
+          - { name: fundacionParrafo1, label: "Primer párrafo", widget: text }
+          - { name: fundacionParrafo2, label: "Segundo párrafo", widget: text }
+      - name: fundacion
+        label: "La fundación (historia, misión, valores)"
+        file: src/data/fundacion.json
+        fields:
+          - { name: historiaTitulo, label: "Título de la historia", widget: string }
+          - { name: historia, label: "Párrafos de la historia", widget: list, field: { name: parrafo, label: "Párrafo", widget: text } }
+          - { name: mision, label: "Nuestra misión", widget: text }
+          - { name: vision, label: "Nuestra visión", widget: text }
+          - name: valores
+            label: "Nuestros valores"
+            widget: list
+            fields:
+              - { name: nombre, label: "Valor", widget: string }
+              - { name: texto, label: "Qué significa", widget: text }
+          - { name: fundadoraNombre, label: "Nombre de la fundadora", widget: string }
+          - { name: fundadoraCargo, label: "Cargo / títulos", widget: string }
+          - { name: fundadoraBio, label: "Biografía", widget: text }
+          - { name: fundadoraCita, label: "Frase célebre (sin comillas)", widget: text }
+      - name: programas
+        label: "Programas (las 5 líneas)"
+        file: src/data/programas.json
+        fields:
+          - name: lineas
+            label: "Líneas de programas"
+            widget: list
+            fields:
+              - { name: titulo, label: "Nombre de la línea", widget: string }
+              - { name: items, label: "Actividades", widget: list, field: { name: item, label: "Actividad", widget: string } }
+      - name: eventos
+        label: "Eventos destacados"
+        file: src/data/eventos.json
+        fields:
+          - { name: titulo, label: "Título de la sección", widget: string }
+          - name: eventos
+            label: "Eventos"
+            widget: list
+            fields:
+              - { name: titulo, label: "Nombre del evento", widget: string }
+              - { name: texto, label: "Descripción corta", widget: text }
+      - name: ayudar
+        label: "Cómo ayudar"
+        file: src/data/ayudar.json
+        fields:
+          - { name: intro, label: "Texto de introducción", widget: text }
+          - name: formas
+            label: "Formas de ayudar"
+            widget: list
+            fields:
+              - { name: titulo, label: "Título", widget: string }
+              - { name: texto, label: "Descripción", widget: text }
+          - { name: cierreTitulo, label: "Título del cierre", widget: string }
+          - { name: cierreTexto, label: "Texto del cierre", widget: text }
+
   - name: apariencia
     label: "Logo y fotos de la página"
     description: "Cambia el logo y las fotos principales. Subes la nueva imagen, tocas 'Publicar' y en un minuto se actualiza la página."

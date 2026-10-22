@@ -1,0 +1,23 @@
+{
+  "historiaTitulo": "Nuestra historia",
+  "historia": [
+    "Fundación Somos Raíces Urabá nació del profundo convencimiento de que el deporte, la actividad física, la educación y el trabajo comunitario son herramientas capaces de transformar vidas y fortalecer el tejido social.",
+    "Su origen surge al identificar las necesidades de niños, jóvenes, mujeres, adultos mayores y comunidades que requerían espacios seguros para el encuentro, el aprendizaje, la sana convivencia y el desarrollo de sus talentos.",
+    "Comprendimos que los eventos no debían ser únicamente escenarios de competencia, sino oportunidades para generar bienestar, promover hábitos de vida saludable, fortalecer el liderazgo, construir comunidad y abrir nuevas oportunidades para las personas.",
+    "Por eso consolidamos una organización que une el deporte, la cultura, el bienestar, la formación y el desarrollo social bajo un mismo propósito: transformar comunidades y construir un mejor futuro para Urabá y Colombia."
+  ],
+  "mision": "Transformar comunidades mediante el diseño, la organización y la ejecución de programas deportivos, recreativos, culturales, educativos y sociales que promuevan el bienestar, la inclusión, el liderazgo y el desarrollo humano, de la mano de empresas, instituciones públicas, organizaciones y comunidades.",
+  "vision": "Para el año 2035, ser una de las fundaciones líderes en Colombia en la formulación y ejecución de proyectos de impacto social, reconocida por transformar comunidades a través del deporte, el bienestar, la educación y la innovación social.",
+  "valores": [
+    { "nombre": "Compromiso", "texto": "Trabajamos con responsabilidad y pasión por cada proyecto que emprendemos." },
+    { "nombre": "Solidaridad", "texto": "Creemos en el poder de ayudar, acompañar y construir juntos." },
+    { "nombre": "Transformación", "texto": "Impulsamos procesos que generan cambios positivos y sostenibles." },
+    { "nombre": "Excelencia", "texto": "Buscamos la calidad en cada actividad, evento y programa." },
+    { "nombre": "Inclusión", "texto": "Creamos espacios donde todas las personas puedan participar y crecer." },
+    { "nombre": "Innovación", "texto": "Diseñamos iniciativas que responden a las necesidades actuales de nuestras comunidades." }
+  ],
+  "fundadoraNombre": "Ester Fany Arias Quintero",
+  "fundadoraCargo": "Fundadora · Coach Ontológico · Experta en coaching deportivo · Conferencista",
+  "fundadoraBio": "Mujer apasionada por transformar vidas y construir oportunidades a través del deporte, el bienestar y el desarrollo humano. Como Coach Ontológico, conferencista y líder social, ha dedicado su vida a diseñar proyectos que inspiran a las personas a descubrir su potencial, fortalecer su confianza y convertirse en agentes de cambio dentro de sus comunidades.",
+  "fundadoraCita": "Mi propósito no es organizar eventos; es crear oportunidades para que las personas descubran de lo que son capaces."
+}
