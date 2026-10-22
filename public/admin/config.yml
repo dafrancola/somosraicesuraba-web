@@ -28,6 +28,8 @@ collections:
         file: src/data/inicio.json
         fields:
           - { name: kicker, label: "Frase pequeña sobre el título grande", widget: string }
+          - { name: eventosKicker, label: "Carrusel · etiqueta dorada", widget: string }
+          - { name: eventosTitulo, label: "Carrusel · título", widget: string }
           - { name: btnAyudar, label: "Texto del botón amarillo", widget: string }
           - { name: btnProgramas, label: "Texto del botón transparente", widget: string }
           - name: cifras

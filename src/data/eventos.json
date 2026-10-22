@@ -4,27 +4,27 @@
     {
       "titulo": "Ibáñez en movimiento",
       "texto": "Programa activo en tres municipios, con más de 200 participantes por grupo.",
-      "imagen": ""
+      "imagen": "/images/evento-1.png"
     },
     {
       "titulo": "Torneo 16 Mejores Urabá",
       "texto": "Dos versiones realizadas en 2026 con gran éxito: Apartadó y Mutatá, con amplia asistencia y apoyo.",
-      "imagen": ""
+      "imagen": "/images/evento-2.png"
     },
     {
       "titulo": "Cambio de armas por goles",
       "texto": "Junto a la Policía Nacional: cinco encuentros con charlas y un partido entre pandilleros y policías.",
-      "imagen": ""
+      "imagen": "/images/evento-3.png"
     },
     {
       "titulo": "Encuentros de adulto mayor",
       "texto": "Espacios de baile, danza y manualidades para el bienestar de nuestros mayores.",
-      "imagen": ""
+      "imagen": "/images/evento-4.png"
     },
     {
       "titulo": "Nutriendo Sueños (Turbo)",
       "texto": "70 deportistas atendidos 3 veces por semana con almuerzo y kit complementario, junto al instituto de deportes y la empresa privada.",
-      "imagen": ""
+      "imagen": "/images/evento-5.png"
     }
   ]
 }

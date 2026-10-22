@@ -8,6 +8,7 @@ export const prerender = false;
 const config = await datos('config');
 const inicio = await datos('inicio');
 const fotos = await datos('fotos');
+const eventosCarrusel = (await datos('eventos')).eventos;
 cachePublico(Astro.response.headers);
 
 const escritos = (await getCollection('escritos', ({ data }) => !data.draft))
@@ -106,6 +107,68 @@ const fechaCorta = (d: Date) =>
       ))}
     </div>
   </section>
+
+  <!-- CARRUSEL DE EVENTOS -->
+  <section class="bg-cream">
+    <div class="mx-auto max-w-6xl px-5 py-16 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center mb-10">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">{inicio.eventosKicker}</p>
+        <h2 class="font-serif text-3xl font-semibold leading-tight text-forest lg:text-4xl">{inicio.eventosTitulo}</h2>
+      </div>
+      <div id="carrusel" class="relative overflow-hidden rounded-3xl shadow-xl">
+        <div id="pista" class="flex transition-transform duration-700 ease-in-out">
+          {eventosCarrusel.map((e) => (
+            <div class="relative w-full shrink-0 h-[340px] md:h-[420px]">
+              {e.imagen ? (
+                <img src={e.imagen} alt={e.titulo} class="absolute inset-0 h-full w-full object-cover" />
+              ) : (
+                <div class="absolute inset-0 bg-gradient-to-br from-forest to-forest-deep"></div>
+              )}
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/30 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-7 md:p-10">
+                <h3 class="font-serif text-2xl md:text-3xl font-semibold text-cream">{e.titulo}</h3>
+                <p class="mt-2 max-w-2xl text-cream/85 md:text-lg">{e.texto}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <button id="ant" aria-label="Anterior" class="absolute left-4 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full bg-cream/90 text-forest shadow hover:bg-cream">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="sig" aria-label="Siguiente" class="absolute right-4 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full bg-cream/90 text-forest shadow hover:bg-cream">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <div id="puntos" class="absolute bottom-3 right-6 flex gap-2"></div>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const pista = document.getElementById('pista');
+      if (!pista) return;
+      const total = pista.children.length;
+      const puntos = document.getElementById('puntos');
+      let i = 0, timer;
+      for (let n = 0; n < total; n++) {
+        const p = document.createElement('button');
+        p.className = 'h-2.5 w-2.5 rounded-full bg-cream/50 transition';
+        p.setAttribute('aria-label', 'Ir al evento ' + (n + 1));
+        p.addEventListener('click', () => { ir(n); reiniciar(); });
+        puntos.appendChild(p);
+      }
+      const pintar = () => {
+        pista.style.transform = `translateX(-${i * 100}%)`;
+        [...puntos.children].forEach((p, n) => {
+          p.style.background = n === i ? '#d4a14a' : 'rgba(247,244,230,.5)';
+        });
+      };
+      const ir = (n) => { i = (n + total) % total; pintar(); };
+      const reiniciar = () => { clearInterval(timer); timer = setInterval(() => ir(i + 1), 6000); };
+      document.getElementById('ant').addEventListener('click', () => { ir(i - 1); reiniciar(); });
+      document.getElementById('sig').addEventListener('click', () => { ir(i + 1); reiniciar(); });
+      pintar(); reiniciar();
+    })();
+  </script>
 
   <!-- LA FUNDACIÓN -->
   <section class="bg-cream">
