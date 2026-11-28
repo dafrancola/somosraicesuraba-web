@@ -1,30 +1,30 @@
 {
-  "titulo": "Eventos de gran recordación",
+  "titulo": "EVENTOS SOMOS RAICES",
   "eventos": [
     {
-      "titulo": "Ibáñez en movimiento",
-      "texto": "Programa activo en tres municipios, con más de 200 participantes por grupo.",
-      "imagen": "/images/evento-1.png"
+      "titulo": "IBAÑEZ EN MOVIMIENTO",
+      "texto": "Programa de actividad física en alianza con Super mercado los Ibáñez en los municipios de Apartadó, Chigorodó y Turbo",
+      "imagen": "/images/IBAÑEZ MOVIMIE.jpg"
     },
     {
-      "titulo": "Torneo 16 Mejores Urabá",
-      "texto": "Dos versiones realizadas en 2026 con gran éxito: Apartadó y Mutatá, con amplia asistencia y apoyo.",
-      "imagen": "/images/evento-2.png"
+      "titulo": "TORNEO LOS 16 MEJORES DE URABÁ - MUTATA",
+      "texto": "2da versión del Torneo los 16 mejores de Urabá en el municipio de Mutata de fútbol de salón.",
+      "imagen": "/images/16 MEJORES MUTATA 2.jpg"
     },
     {
-      "titulo": "Cambio de armas por goles",
-      "texto": "Junto a la Policía Nacional: cinco encuentros con charlas y un partido entre pandilleros y policías.",
-      "imagen": "/images/evento-3.png"
+      "titulo": "1RA MEGA MARATON RUMBERA DE URABÁ - TURBO 2026",
+      "texto": "Junto a IMDEPORTES TURBO, Super mercados los Ibáñez y Comfama, se realizó en las playas del municipio de Turbo, un momento de actividad física y rumba aeróbica.",
+      "imagen": "/images/RUMBA TURBO 2.jpg"
     },
     {
-      "titulo": "Encuentros de adulto mayor",
-      "texto": "Espacios de baile, danza y manualidades para el bienestar de nuestros mayores.",
-      "imagen": "/images/evento-4.png"
+      "titulo": "1RA SUPER RUMBA NOCTURNA URABÁ - CHIGORODÓ 2026",
+      "texto": "Junto a IMDEPORTES Chigorodó y Super mercados los Ibáñez, se realizó en el municipio de Chigorodó, un momento de actividad física y rumba aeróbica, donde la temática fue la diversión y colores neón.",
+      "imagen": "/images/CHIGORODO 2.jpg"
     },
     {
-      "titulo": "Nutriendo Sueños (Turbo)",
-      "texto": "70 deportistas atendidos 3 veces por semana con almuerzo y kit complementario, junto al instituto de deportes y la empresa privada.",
-      "imagen": "/images/evento-5.png"
+      "titulo": "MUTATA VIBRA FEST 1.0",
+      "texto": "El día 13 de diciembre se llevara a cabo en el municipio de Mutata un evento sin precedente, donde por medio del baile, la danza y la actividad física, se unirán varias culturas y etnias, uniendo las raíces indígenas, las demás culturas y la naturaleza.",
+      "imagen": "/images/MUTATA VIBRA FEST.jpg"
     }
   ]
 }
