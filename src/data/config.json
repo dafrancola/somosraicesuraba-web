@@ -1,18 +1,18 @@
 {
-  "nombre": "Fundación Somos Raíces Urabá",
-  "sigla": "FUNDARAICES",
-  "nit": "901059855-3",
   "lema": "Transformamos comunidades. Inspiramos bienestar. Construimos futuro.",
   "descripcion": "Organización social comprometida con el desarrollo integral de las personas a través del deporte, la actividad física, la educación, la cultura y la gestión de proyectos de impacto social en el Urabá.",
   "botonDonar": "Donar",
-  "footerDescripcion": "Fundación de deporte, bienestar y desarrollo humano en el Urabá antioqueño.",
-  "footerFrase": "Hecho con propósito en el Urabá.",
-  "telefonoVisible": "313 450 29 36",
-  "whatsapp": "573134502936",
+  "whatsapp": "+573134502936",
+  "telefonoVisible": "313 450 2936",
   "email": "somosraicesuraba@gmail.com",
   "municipio": "Apartadó, Antioquia",
-  "instagram": "",
-  "facebook": "",
+  "instagram": "https://www.instagram.com/somosraicesfundacion?hvrq=MXM5ZWVqM29vZm80dA==",
+  "facebook": "https://www.facebook.com/profile.php?id=100078878536920",
   "tiktok": "https://www.tiktok.com/@corposomosraicesuraba",
-  "youtube": ""
+  "youtube": "",
+  "footerDescripcion": "Sebramos oportunidades, construimos comunidad y trasformamos territorios.",
+  "footerFrase": "Uniendo región.",
+  "nombre": "Fundación Somos Raíces Urabá",
+  "sigla": "FUNDARAICES",
+  "nit": "901059855-3"
 }
