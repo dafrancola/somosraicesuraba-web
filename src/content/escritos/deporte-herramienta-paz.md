@@ -1,9 +1,9 @@
 ---
-title: "El deporte como herramienta de paz en el Urabá"
+title: El deporte como herramienta de paz en el Urabá
 date: 2026-03-12
-category: "Deporte"
-description: "Cómo las canchas y los entrenamientos se convierten en espacios de encuentro, disciplina y reconciliación para nuestra juventud."
-image: "/images/escrito-1.jpg"
+category: Deporte
+description: Cómo las canchas y los entrenamientos se convierten en espacios de encuentro, disciplina y reconciliación para nuestra juventud.
+image: /images/FINAL APARTADO.jpg
 draft: false
 ---
 
