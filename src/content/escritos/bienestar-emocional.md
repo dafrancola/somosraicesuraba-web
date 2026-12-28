@@ -8,6 +8,6 @@ draft: false
 ---
 
 Reflexiones sobre la importancia del acompañamiento emocional en las familias
-y líderes de nuestras comunidades.
+y líderes de nuestras comunidades. 
 
-*Este es un escrito de muestra. Ester puede editarlo o reemplazarlo desde su panel.*
+_Este es un escrito de muestra. Ester puede editarlo o reemplazarlo desde su panel._
